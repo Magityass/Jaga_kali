@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://dsiqd2jwr3338"]
+
+[ext_resource type="Texture2D" uid="uid://cmes8nofjgiyx" path="res://assets/env/camar/Lembar Sprite Burung Camar Terbang.png" id="1_8miol"]
+[ext_resource type="Script" uid="uid://cs5shh0yuyoal" path="res://script/camar.gd" id="1_psedu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psedu"]
+atlas = ExtResource("1_8miol")
+region = Rect2(0, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrybu"]
+atlas = ExtResource("1_8miol")
+region = Rect2(384, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ue3rt"]
+atlas = ExtResource("1_8miol")
+region = Rect2(768, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0u2q"]
+atlas = ExtResource("1_8miol")
+region = Rect2(1152, 0, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0vad"]
+atlas = ExtResource("1_8miol")
+region = Rect2(0, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vj4n"]
+atlas = ExtResource("1_8miol")
+region = Rect2(384, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smbq5"]
+atlas = ExtResource("1_8miol")
+region = Rect2(768, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqskt"]
+atlas = ExtResource("1_8miol")
+region = Rect2(1152, 341, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgaef"]
+atlas = ExtResource("1_8miol")
+region = Rect2(0, 682, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2w84y"]
+atlas = ExtResource("1_8miol")
+region = Rect2(384, 682, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jarxb"]
+atlas = ExtResource("1_8miol")
+region = Rect2(768, 682, 384, 341)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1k1fk"]
+atlas = ExtResource("1_8miol")
+region = Rect2(1152, 682, 384, 341)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_at4ko"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_psedu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yrybu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ue3rt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0u2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0vad")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vj4n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smbq5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqskt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hgaef")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2w84y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jarxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1k1fk")
+}],
+"loop": 1,
+"name": &"terbang",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_at4ko"]
+size = Vector2(45, 11)
+
+[node name="camar" type="Node2D" unique_id=137688868]
+
+[node name="camar" type="CharacterBody2D" parent="." unique_id=1249966732]
+script = ExtResource("1_psedu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="camar" unique_id=913685755]
+position = Vector2(-4, -2.0000153)
+scale = Vector2(0.1686217, 0.1686217)
+sprite_frames = SubResource("SpriteFrames_at4ko")
+animation = &"terbang"
+frame_progress = 0.020056503
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="camar" unique_id=1084264613]
+position = Vector2(-1, 11)
+shape = SubResource("RectangleShape2D_at4ko")

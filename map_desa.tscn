@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://difnxfx05oa82"]
+
+[ext_resource type="Texture2D" uid="uid://dx3llqrm4qw61" path="res://assets/latar/desa bersihh.jpeg" id="1_n8or5"]
+[ext_resource type="PackedScene" uid="uid://bsva5xjwkeuvy" path="res://tscn/erin.tscn" id="2_yku67"]
+[ext_resource type="PackedScene" uid="uid://dsiqd2jwr3338" path="res://tscn/camar.tscn" id="3_yku67"]
+[ext_resource type="PackedScene" uid="uid://c5rym2ngskvmy" path="res://tscn/awan.tscn" id="4_n8or5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8r446"]
+size = Vector2(144, 826)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_at4ko"]
+size = Vector2(2431, 91)
+
+[node name="map desa" type="Node2D" unique_id=1188337]
+
+[node name="DesaBersih" type="Sprite2D" parent="." unique_id=1951702906]
+texture_filter = 2
+position = Vector2(918, 566)
+scale = Vector2(1.4493407, 1.433404)
+texture = ExtResource("1_n8or5")
+
+[node name="erin" parent="." unique_id=834198902 instance=ExtResource("2_yku67")]
+position = Vector2(206, 997)
+
+[node name="awan 1" parent="." unique_id=284772834 instance=ExtResource("4_n8or5")]
+position = Vector2(-581.00006, -11.9999695)
+scale = Vector2(1.0340532, 1.0340532)
+
+[node name="awan 2" parent="." unique_id=1864146123 instance=ExtResource("4_n8or5")]
+position = Vector2(-838.00006, 26.000004)
+scale = Vector2(1.0340532, 1.0340532)
+
+[node name="awan 3" parent="." unique_id=468542898 instance=ExtResource("4_n8or5")]
+position = Vector2(-283, 52.000008)
+scale = Vector2(1.0340532, 1.0340532)
+
+[node name="awan 4" parent="." unique_id=680835650 instance=ExtResource("4_n8or5")]
+position = Vector2(-947, 84.00001)
+scale = Vector2(1.0340532, 1.0340532)
+
+[node name="awan 5" parent="." unique_id=80209059 instance=ExtResource("4_n8or5")]
+position = Vector2(-1141.0001, -59)
+scale = Vector2(1.0340532, 1.0340532)
+
+[node name="camar1_usil" parent="." unique_id=137688868 instance=ExtResource("3_yku67")]
+position = Vector2(-491, 55)
+scale = Vector2(2, 2)
+
+[node name="camar2_lurus" parent="." unique_id=1955909830 instance=ExtResource("3_yku67")]
+position = Vector2(-422, -24)
+scale = Vector2(2, 2)
+
+[node name="camar3_lurus" parent="." unique_id=2141156439 instance=ExtResource("3_yku67")]
+position = Vector2(-327, 65)
+scale = Vector2(2, 2)
+
+[node name="camar4_lurus" parent="." unique_id=249353527 instance=ExtResource("3_yku67")]
+position = Vector2(-218, 20)
+scale = Vector2(2, 2)
+
+[node name="camar5_lurus" parent="." unique_id=787161224 instance=ExtResource("3_yku67")]
+position = Vector2(-314, -18)
+scale = Vector2(2, 2)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2062903105]
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1691306495]
+position = Vector2(2043, 771)
+shape = SubResource("RectangleShape2D_8r446")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1986702775]
+position = Vector2(885, 1145)
+shape = SubResource("RectangleShape2D_at4ko")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=178109610]
+position = Vector2(1033, 718)
+shape = SubResource("RectangleShape2D_at4ko")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1221892955]
+position = Vector2(-70, 795)
+shape = SubResource("RectangleShape2D_8r446")

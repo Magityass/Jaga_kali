@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dcvksivflnwy4"]
+
+[ext_resource type="Script" uid="uid://bgw0s1mgxaigd" path="res://script/tongsampah.gd" id="1_swryo"]
+[ext_resource type="Texture2D" uid="uid://fbtoq7oe5fch" path="res://assets/env/tong sampah/Ikon Tempat Sampah Daur Ulang Hijau.png" id="2_d0vk5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_at4ko"]
+
+[node name="tongsampah" type="Area2D" unique_id=970251708]
+script = ExtResource("1_swryo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1593656846]
+position = Vector2(2.9999695, -94.00003)
+scale = Vector2(0.18899521, 0.18899521)
+texture = ExtResource("2_d0vk5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2067021568]
+shape = SubResource("RectangleShape2D_at4ko")
