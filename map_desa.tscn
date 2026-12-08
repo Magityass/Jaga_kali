@@ -49,6 +49,7 @@ position = Vector2(6.1035156e-05, 6.1035156e-05)
 scale = Vector2(1, 0.99999994)
 
 [node name="erin" parent="." unique_id=834198902 instance=ExtResource("2_yku67")]
+z_index = 10
 position = Vector2(206, 997)
 
 [node name="awan 1" parent="." unique_id=284772834 instance=ExtResource("4_n8or5")]

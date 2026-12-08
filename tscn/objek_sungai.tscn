@@ -11,17 +11,13 @@
 [ext_resource type="Texture2D" uid="uid://ce4r3hsmuuo0h" path="res://assets/env/sampah/Props_Sampah_KresekHitam_v1.png" id="9_fxol6"]
 [ext_resource type="Texture2D" uid="uid://b7iku4dwe67io" path="res://assets/env/sampah/Props_Sampah_KresekHitam_v2.png" id="10_uctu8"]
 [ext_resource type="Texture2D" uid="uid://ctba4e55ivrhi" path="res://assets/env/sampah/Props_Sampah_KresekPutih_v1.png" id="11_dlqec"]
-[ext_resource type="Texture2D" uid="uid://dap84smyqdmpe" path="res://assets/env/sampah/Props_Sampah_SisaMknn_v1.png" id="12_wvl5m"]
-[ext_resource type="Texture2D" uid="uid://n5n5i72mulb" path="res://assets/env/sampah/Props_Sampah_Styrofoam_v1.png" id="13_rxf4c"]
-[ext_resource type="Texture2D" uid="uid://cv2je4dd6bc4g" path="res://assets/env/sampah/Props_Sampah_Styrofoam_v2.png" id="14_luwww"]
-[ext_resource type="Texture2D" uid="uid://bqk2h538m2aee" path="res://assets/env/sampah/Props_Sampah_tempatmakan_v1.png" id="15_sf1mi"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1y4eo"]
 radius = 1.0
 
 [node name="ObjekSungai" type="Area2D" unique_id=937702679]
 script = ExtResource("1_wfvkr")
-daftar_sampah = Array[Texture2D]([ExtResource("2_o8vn3"), ExtResource("3_b8ssy"), ExtResource("4_kfwhb"), ExtResource("5_kqqdf"), ExtResource("6_8iog3"), ExtResource("7_feial"), ExtResource("8_081s3"), ExtResource("9_fxol6"), ExtResource("10_uctu8"), ExtResource("11_dlqec"), ExtResource("12_wvl5m"), ExtResource("13_rxf4c"), ExtResource("14_luwww"), ExtResource("15_sf1mi")])
+daftar_sampah = Array[Texture2D]([ExtResource("2_o8vn3"), ExtResource("3_b8ssy"), ExtResource("4_kfwhb"), ExtResource("5_kqqdf"), ExtResource("6_8iog3"), ExtResource("7_feial"), ExtResource("8_081s3"), ExtResource("9_fxol6"), ExtResource("10_uctu8"), ExtResource("11_dlqec")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=729050913]
 
