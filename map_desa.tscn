@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://difnxfx05oa82"]
 
 [ext_resource type="Texture2D" uid="uid://dx3llqrm4qw61" path="res://assets/latar/desa bersihh.jpeg" id="1_n8or5"]
+[ext_resource type="Script" uid="uid://5en5nymtmssh" path="res://script/map_desa.gd" id="1_tqld7"]
+[ext_resource type="PackedScene" uid="uid://ddja4kplfcxlm" path="res://tscn/objek_sungai.tscn" id="2_refti"]
 [ext_resource type="PackedScene" uid="uid://bsva5xjwkeuvy" path="res://tscn/erin.tscn" id="2_yku67"]
 [ext_resource type="PackedScene" uid="uid://dsiqd2jwr3338" path="res://tscn/camar.tscn" id="3_yku67"]
 [ext_resource type="PackedScene" uid="uid://c5rym2ngskvmy" path="res://tscn/awan.tscn" id="4_n8or5"]
@@ -12,12 +14,39 @@ size = Vector2(144, 826)
 size = Vector2(2431, 91)
 
 [node name="map desa" type="Node2D" unique_id=1188337]
+script = ExtResource("1_tqld7")
+scene_sampah = ExtResource("2_refti")
+metadata/_edit_horizontal_guides_ = [591.0]
+
+[node name="JalurAtas" type="Marker2D" parent="." unique_id=1009463656]
+position = Vector2(2050, 376)
+scale = Vector2(1, 0.99999994)
+gizmo_extents = 0.0
+
+[node name="JalurTengah" type="Marker2D" parent="." unique_id=1392730564]
+position = Vector2(2050, 471)
+scale = Vector2(1, 0.99999994)
+
+[node name="JalurBawah" type="Marker2D" parent="." unique_id=349199070]
+position = Vector2(2050, 570)
+scale = Vector2(1, 0.99999994)
+
+[node name="TimerSampah" type="Timer" parent="." unique_id=297731250]
+wait_time = 2.1999999999999997
+autostart = true
+
+[node name="ObjekSungai" parent="." unique_id=1111515182 instance=ExtResource("2_refti")]
+daftar_sampah = Array[Texture2D]([])
 
 [node name="DesaBersih" type="Sprite2D" parent="." unique_id=1951702906]
 texture_filter = 2
 position = Vector2(918, 566)
 scale = Vector2(1.4493407, 1.433404)
 texture = ExtResource("1_n8or5")
+
+[node name="WadahSungai" type="Node2D" parent="." unique_id=1714250085]
+position = Vector2(6.1035156e-05, 6.1035156e-05)
+scale = Vector2(1, 0.99999994)
 
 [node name="erin" parent="." unique_id=834198902 instance=ExtResource("2_yku67")]
 position = Vector2(206, 997)
@@ -79,3 +108,8 @@ shape = SubResource("RectangleShape2D_at4ko")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1221892955]
 position = Vector2(-70, 795)
 shape = SubResource("RectangleShape2D_8r446")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1679643646]
+anchor_mode = 0
+
+[connection signal="timeout" from="TimerSampah" to="." method="_on_timer_sampah_timeout"]
