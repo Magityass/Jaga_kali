@@ -174,3 +174,16 @@ func _get_held_dir() -> Vector2:
 	if Input.is_action_pressed("bawah") or Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_DOWN):
 		vec.y += 1.0
 	return vec.normalized() if vec != Vector2.ZERO else Vector2.ZERO
+
+var jumlah_sampah_terkumpul: int = 0
+
+func ambil_sampah(kategori: String) -> void:
+	jumlah_sampah_terkumpul += 1
+	print("Erin mengambil sampah ", kategori, " | Total: ", jumlah_sampah_terkumpul)
+	
+	# Arahkan hadap Erin ke posisi sampah yang diklik
+	var posisi_mouse = get_global_mouse_position()
+	if has_node("AnimatedSprite2D"):
+		$AnimatedSprite2D.flip_h = posisi_mouse.x < global_position.x
+	elif has_node("Sprite2D"):
+		$Sprite2D.flip_h = posisi_mouse.x < global_position.x

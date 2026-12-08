@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ddja4kplfcxlm" path="res://tscn/objek_sungai.tscn" id="2_refti"]
 [ext_resource type="PackedScene" uid="uid://bsva5xjwkeuvy" path="res://tscn/erin.tscn" id="2_yku67"]
 [ext_resource type="PackedScene" uid="uid://dsiqd2jwr3338" path="res://tscn/camar.tscn" id="3_yku67"]
+[ext_resource type="Texture2D" uid="uid://il7eqa4hbfyu" path="res://assets/env/effect sungai/1796687768074.png" id="4_550tr"]
 [ext_resource type="PackedScene" uid="uid://c5rym2ngskvmy" path="res://tscn/awan.tscn" id="4_n8or5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8r446"]
@@ -43,6 +44,16 @@ texture_filter = 2
 position = Vector2(918, 566)
 scale = Vector2(1.4493407, 1.433404)
 texture = ExtResource("1_n8or5")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1025264160]
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(-60, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1688741321]
+modulate = Color(1, 1, 1, 0.50980395)
+position = Vector2(886, 525)
+texture = ExtResource("4_550tr")
 
 [node name="WadahSungai" type="Node2D" parent="." unique_id=1714250085]
 position = Vector2(6.1035156e-05, 6.1035156e-05)

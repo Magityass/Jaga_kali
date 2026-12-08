@@ -458,7 +458,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_at4ko"]
 size = Vector2(80, 40)
 
-[node name="erin" type="CharacterBody2D" unique_id=834198902]
+[node name="erin" type="CharacterBody2D" unique_id=834198902 groups=["player"]]
 script = ExtResource("1_mt1fa")
 
 [node name="animasi" type="AnimatedSprite2D" parent="." unique_id=340842917]

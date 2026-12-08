@@ -13,7 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://ctba4e55ivrhi" path="res://assets/env/sampah/Props_Sampah_KresekPutih_v1.png" id="11_dlqec"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1y4eo"]
-radius = 1.0
+radius = 2.0
 
 [node name="ObjekSungai" type="Area2D" unique_id=937702679]
 script = ExtResource("1_wfvkr")
@@ -23,3 +23,6 @@ daftar_sampah = Array[Texture2D]([ExtResource("2_o8vn3"), ExtResource("3_b8ssy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=574244288]
 shape = SubResource("CircleShape2D_1y4eo")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

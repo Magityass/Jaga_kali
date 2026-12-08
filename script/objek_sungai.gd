@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var daftar_sampah: Array[Texture2D] = []
-@export var ukuran_kecil: float = 48.0   # Indeks 1, 4 (tidak terlalu kecil)
+@export var ukuran_kecil: float = 48.0   # Indeks 1, 4
 @export var ukuran_sedang: float = 64.0  # Indeks 2, 3, 5, 6, 9
 @export var ukuran_gede: float = 84.0    # Indeks 0, 7, 8
 
@@ -9,34 +9,12 @@ extends Area2D
 
 var kecepatan: float = 80.0
 var jenis_sampah: String = "" # organik / anorganik / residu
-var sedang_di_drag: bool = false
+var sedang_diambil: bool = false
+var target_player: Node2D = null
+var skala_normal: Vector2 = Vector2.ONE
+var kursor_di_atas: bool = false
 
 func siapkan_sampah(kec_baru: float, indeks_jalur: int) -> void:
-	kecepatan = kec_baru
-	z_index = indeks_jalur + 1
-	
-	# Skala dasar per jalur (Jalur 0: 0.06, Jalur 1: 0.07, Jalur 2: 0.08)
-	var skala_jalur = 0.06 + (indeks_jalur * 0.01)
-	
-	if daftar_sampah.size() > 0:
-		var teks = daftar_sampah.pick_random()
-		sprite.texture = teks
-		
-		var nama_file = teks.resource_path.get_file().to_lower()
-		tentukan_kategori(nama_file)
-		
-		# Atur pengali (multiplier) ukuran khusus per objek sampah di sini:
-		var pengali_ukuran = 1.0
-		
-		if "kaleng" in nama_file or "botol" in nama_file:
-			pengali_ukuran = 1.3  # Diperbesar 30% karena bentuknya ramping
-		elif "kresek" in nama_file:
-			pengali_ukuran = 0.85 # Diperkecil 15% karena gambar aslinya terlalu lebar
-		elif "snack" in nama_file:
-			pengali_ukuran = 1.15 # Diperbesar 15%
-		
-		var skala_akhir = skala_jalur * pengali_ukuran
-		sprite.scale = Vector2(skala_akhir, skala_akhir)
 	kecepatan = kec_baru
 	z_index = indeks_jalur + 1
 	
@@ -55,7 +33,8 @@ func siapkan_sampah(kec_baru: float, indeks_jalur: int) -> void:
 		
 		if sisi_terpanjang > 0:
 			var skala_normalisasi = target_px / sisi_terpanjang
-			sprite.scale = Vector2.ONE * skala_normalisasi * faktor_jalur
+			skala_normal = Vector2.ONE * skala_normalisasi * faktor_jalur
+			sprite.scale = skala_normal
 
 func ambil_ukuran_target(indeks: int) -> float:
 	match indeks:
@@ -75,9 +54,57 @@ func tentukan_kategori(nama_file: String) -> void:
 		jenis_sampah = "residu"
 
 func _process(delta: float) -> void:
-	if not sedang_di_drag:
-		position.x -= kecepatan * delta
-		position.y += sin(Time.get_ticks_msec() * 0.004) * 0.15
+	if sedang_diambil:
+		if is_instance_valid(target_player):
+			# Sampah meluncur cepat ke arah Erin dan mengecil masuk ke tas
+			global_position = global_position.lerp(target_player.global_position, 14.0 * delta)
+			sprite.scale = sprite.scale.lerp(Vector2.ZERO, 12.0 * delta)
+			
+			if global_position.distance_to(target_player.global_position) < 40.0:
+				queue_free()
+		else:
+			# Kalau node player tidak ketemu, langsung hapus saja biar tidak nyangkut
+			queue_free()
+		return
 
-	if position.x < -100:
+	# Gerakan mengalir normal ke kiri
+	position.x -= kecepatan * delta
+	position.y += sin(Time.get_ticks_msec() * 0.004) * 0.15
+
+	if position.x < -150:
 		queue_free()
+
+func _on_mouse_entered() -> void:
+	if not sedang_diambil:
+		kursor_di_atas = true
+		sprite.scale = skala_normal * 1.15
+		sprite.modulate = Color(1.2, 1.2, 1.2)
+		Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
+
+func _on_mouse_exited() -> void:
+	kursor_di_atas = false
+	if not sedang_diambil:
+		sprite.scale = skala_normal
+		sprite.modulate = Color.WHITE
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+
+func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
+	if sedang_diambil:
+		return
+		
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		sedang_diambil = true
+		kursor_di_atas = false
+		sprite.modulate = Color.WHITE
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+		
+		# Matikan collision agar sampah yang sedang meluncur tidak menghalangi klik sampah lain
+		$CollisionShape2D.set_deferred("disabled", true)
+		
+		target_player = get_tree().get_first_node_in_group("player")
+		if target_player != null and target_player.has_method("ambil_sampah"):
+			target_player.ambil_sampah(jenis_sampah)
+
+func _exit_tree() -> void:
+	if kursor_di_atas:
+		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
