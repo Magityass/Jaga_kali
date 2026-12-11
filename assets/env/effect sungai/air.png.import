@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://il7eqa4hbfyu"
-path="res://.godot/imported/1796687768074.png-76ba4d225c54a3a8cb172d68085d2f27.ctex"
+uid="uid://dka2rm102jel4"
+path="res://.godot/imported/air.png-5414b787446c2951a04d8cb5bfb8f9a3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/env/effect sungai/1796687768074.png"
-dest_files=["res://.godot/imported/1796687768074.png-76ba4d225c54a3a8cb172d68085d2f27.ctex"]
+source_file="res://assets/env/effect sungai/air.png"
+dest_files=["res://.godot/imported/air.png-5414b787446c2951a04d8cb5bfb8f9a3.ctex"]
 
 [params]
 
