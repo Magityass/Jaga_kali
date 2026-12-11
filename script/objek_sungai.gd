@@ -4,6 +4,7 @@ extends Area2D
 @export var ukuran_kecil: float = 48.0   # Indeks 1, 4
 @export var ukuran_sedang: float = 64.0  # Indeks 2, 3, 5, 6, 9
 @export var ukuran_gede: float = 84.0    # Indeks 0, 7, 8
+@export_range(0.1, 1.0, 0.05) var rasio_terlihat: float = 0.7 # 0.7 = 70% atas terlihat, 30% (0.3) bawah tenggelam
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -13,6 +14,10 @@ var sedang_diambil: bool = false
 var target_player: Node2D = null
 var skala_normal: Vector2 = Vector2.ONE
 var kursor_di_atas: bool = false
+
+func _ready() -> void:
+	if sprite != null:
+		sprite.region_enabled = true
 
 func siapkan_sampah(kec_baru: float, indeks_jalur: int) -> void:
 	kecepatan = kec_baru
@@ -27,9 +32,14 @@ func siapkan_sampah(kec_baru: float, indeks_jalur: int) -> void:
 		sprite.texture = teks
 		tentukan_kategori(teks.resource_path.get_file().to_lower())
 		
-		var target_px = ambil_ukuran_target(indeks_acak)
 		var ukuran_asli = teks.get_size()
-		var sisi_terpanjang = max(ukuran_asli.x, ukuran_asli.y)
+		# Potong 30% (0.3) bagian bawah -> ambil 70% (0.7) bagian atas
+		sprite.region_enabled = true
+		var tinggi_terpotong = ukuran_asli.y * rasio_terlihat
+		sprite.region_rect = Rect2(0.0, 0.0, ukuran_asli.x, tinggi_terpotong)
+		
+		var sisi_terpanjang = max(ukuran_asli.x, tinggi_terpotong)
+		var target_px = ambil_ukuran_target(indeks_acak)
 		
 		if sisi_terpanjang > 0:
 			var skala_normalisasi = target_px / sisi_terpanjang

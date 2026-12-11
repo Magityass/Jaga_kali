@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ddja4kplfcxlm" path="res://tscn/objek_sungai.tscn" id="2_refti"]
 [ext_resource type="PackedScene" uid="uid://bsva5xjwkeuvy" path="res://tscn/erin.tscn" id="2_yku67"]
 [ext_resource type="PackedScene" uid="uid://dsiqd2jwr3338" path="res://tscn/camar.tscn" id="3_yku67"]
-[ext_resource type="Texture2D" uid="uid://il7eqa4hbfyu" path="res://assets/env/effect sungai/1796687768074.png" id="4_550tr"]
+[ext_resource type="Texture2D" uid="uid://dka2rm102jel4" path="res://assets/env/effect sungai/air.png" id="4_550tr"]
 [ext_resource type="PackedScene" uid="uid://c5rym2ngskvmy" path="res://tscn/awan.tscn" id="4_n8or5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8r446"]
@@ -111,10 +111,6 @@ shape = SubResource("RectangleShape2D_8r446")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1986702775]
 position = Vector2(885, 1145)
-shape = SubResource("RectangleShape2D_at4ko")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=178109610]
-position = Vector2(1033, 718)
 shape = SubResource("RectangleShape2D_at4ko")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1221892955]

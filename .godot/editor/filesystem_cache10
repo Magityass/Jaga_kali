@@ -1,17 +1,17 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796968451
+::res://::1796969838
 air.gdshader::Shader::6526950604392708508::1796648081::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::695485295223078856::1796648081::1796705421::1::::<><><>0<>0<>73347c5a7cc13ed4d1f02ace1cbc5dc9<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-map_desa.tscn::PackedScene::7731925382443417133::1796709534::0::1::::<><><>0<>0<><>::uid://dx3llqrm4qw61::::res://assets/latar/desa bersihh.jpeg<>uid://5en5nymtmssh::::res://script/map_desa.gd<>uid://ddja4kplfcxlm::::res://tscn/objek_sungai.tscn<>uid://bsva5xjwkeuvy::::res://tscn/erin.tscn<>uid://dsiqd2jwr3338::::res://tscn/camar.tscn<>uid://il7eqa4hbfyu::::res://assets/env/effect sungai/1796687768074.png<>uid://c5rym2ngskvmy::::res://tscn/awan.tscn
+map_desa.tscn::PackedScene::7731925382443417133::1796969838::0::1::::<><><>0<>0<><>::uid://dx3llqrm4qw61::::res://assets/latar/desa bersihh.jpeg<>uid://5en5nymtmssh::::res://script/map_desa.gd<>uid://ddja4kplfcxlm::::res://tscn/objek_sungai.tscn<>uid://bsva5xjwkeuvy::::res://tscn/erin.tscn<>uid://dsiqd2jwr3338::::res://tscn/camar.tscn<>uid://il7eqa4hbfyu::::res://assets/env/effect sungai/1796687768074.png<>uid://c5rym2ngskvmy::::res://tscn/awan.tscn
 README.md::TextFile::-1::1796648081::0::1::::<><><>0<>0<><>::
 ::res://assets/::1796648081
-::res://assets/env/::1796705706
+::res://assets/env/::1796969838
 ::res://assets/env/awan/::1796648160
 Lembar Sprite Awan Pastel 4×3.png::CompressedTexture2D::5188889522052782253::1796648081::1796648160::1::::<><><>0<>0<>a5e38e08420a10b0ae92f9d61b56a2e4<>res://.godot/imported/Lembar Sprite Awan Pastel 4×3.png-ee1588cdb33b2ad47cb864fa9d25abe0.ctex::
 ::res://assets/env/camar/::1796648160
 Lembar Sprite Burung Camar Terbang.png::CompressedTexture2D::5624517543797751495::1796648081::1796648160::1::::<><><>0<>0<>b587c76c065c323496743cb9b39c1909<>res://.godot/imported/Lembar Sprite Burung Camar Terbang.png-6f6aafc41e0554349fcdaf16fa3d9a78.ctex::
-::res://assets/env/effect sungai/::1796705733
-1796687768074.png::CompressedTexture2D::586169833043692912::1796705731::1796705733::1::::<><><>0<>0<>702b488891e32f408614584c53a3e12b<>res://.godot/imported/1796687768074.png-76ba4d225c54a3a8cb172d68085d2f27.ctex::
+::res://assets/env/effect sungai/::1796969838
+air.png::CompressedTexture2D::7862820876378146747::1796969838::1796969904::1::::<><><>0<>0<>a173e281d9fd9fc945c2d6917874f6a7<>res://.godot/imported/air.png-5414b787446c2951a04d8cb5bfb8f9a3.ctex::
 ::res://assets/env/sampah/::1796652870
 Props_Sampah_Ban_v1.png::CompressedTexture2D::6309374566022870875::1796652804::1796652863::1::::<><><>0<>0<>654c6006793410ddddf08492a6c89451<>res://.godot/imported/Props_Sampah_Ban_v1.png-a284c8086fd552eb74afbbd63c92a196.ctex::
 Props_Sampah_Botolkaca_v1.png::CompressedTexture2D::4479879583933330676::1796652804::1796652865::1::::<><><>0<>0<>4d0bc99b364fff2d9014fc0d40ab7a16<>res://.godot/imported/Props_Sampah_Botolkaca_v1.png-6c85b9e12e2b1769604f115179dca7d6.ctex::
@@ -39,12 +39,12 @@ Tempat Sampah Daur Ulang Kuning.png::CompressedTexture2D::8437931486470770108::1
 05_back_walk_2048x1536.png::CompressedTexture2D::8882362902448298596::1796648081::1796648163::1::::<><><>0<>0<>d0368c8504a09f1d623a3e8617f401fd<>res://.godot/imported/05_back_walk_2048x1536.png-437ef553b0ced2605361daca21631bd3.ctex::
 ::res://assets/latar/::1796648161
 desa bersihh.jpeg::CompressedTexture2D::8832096429741018272::1796648081::1796648161::1::::<><><>0<>0<>5529884ef41c188a7b1d967ee5ba5d46<>res://.godot/imported/desa bersihh.jpeg-6204ba3e02bd57d6de6ed4f3daf489c8.ctex::
-::res://script/::1796709315
+::res://script/::1796969838
 awan.gd::GDScript::6725371510833570003::1796648081::0::1::::<>Node2D<><>0<>0<><>::
 camar.gd::GDScript::6099277699321406723::1796648081::0::1::::<>CharacterBody2D<><>0<>0<><>::
 erin.gd::GDScript::2565399361035590013::1796708084::0::1::::<>CharacterBody2D<><>0<>0<><>::
 map_desa.gd::GDScript::2114766435330287939::1796670714::0::1::::<>Node2D<><>0<>0<><>::
-objek_sungai.gd::GDScript::4117434619915567403::1796709315::0::1::::<>Area2D<><>0<>0<><>::
+objek_sungai.gd::GDScript::4117434619915567403::1796969838::0::1::::<>Area2D<><>0<>0<><>::
 tongsampah.gd::GDScript::2854521509668174623::1796648081::0::1::::<>Area2D<><>0<>0<><>::
 ::res://tscn/::1796709529
 awan.tscn::PackedScene::6915081174209439348::1796648081::0::1::::<><><>0<>0<><>::uid://cf6sitxi6l3yf::::res://assets/env/awan/Lembar Sprite Awan Pastel 4×3.png<>uid://c2225eo8oht3x::::res://script/awan.gd
