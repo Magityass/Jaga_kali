@@ -176,10 +176,18 @@ func _get_held_dir() -> Vector2:
 	return vec.normalized() if vec != Vector2.ZERO else Vector2.ZERO
 
 var jumlah_sampah_terkumpul: int = 0
+var inventaris_sampah: Dictionary = {
+	"organik": 0,
+	"anorganik": 0,
+	"residu": 0
+}
 
 func ambil_sampah(kategori: String) -> void:
+	if not inventaris_sampah.has(kategori):
+		inventaris_sampah[kategori] = 0
+	inventaris_sampah[kategori] += 1
 	jumlah_sampah_terkumpul += 1
-	print("Erin mengambil sampah ", kategori, " | Total: ", jumlah_sampah_terkumpul)
+	print("Erin mengambil sampah ", kategori, " | Total: ", jumlah_sampah_terkumpul, " | Inventaris: ", inventaris_sampah)
 	
 	# Arahkan hadap Erin ke posisi sampah yang diklik
 	var posisi_mouse = get_global_mouse_position()
@@ -187,3 +195,14 @@ func ambil_sampah(kategori: String) -> void:
 		$AnimatedSprite2D.flip_h = posisi_mouse.x < global_position.x
 	elif has_node("Sprite2D"):
 		$Sprite2D.flip_h = posisi_mouse.x < global_position.x
+
+func buang_sampah(kategori_bin: String) -> int:
+	var jumlah = inventaris_sampah.get(kategori_bin, 0)
+	if jumlah > 0:
+		inventaris_sampah[kategori_bin] = 0
+		jumlah_sampah_terkumpul -= jumlah
+		print("Erin membuang ", jumlah, " sampah kategori ", kategori_bin, " ke tong sampah! Sisa total: ", jumlah_sampah_terkumpul)
+		return jumlah
+	else:
+		print("Tidak ada sampah kategori ", kategori_bin, " di inventaris Erin untuk dibuang.")
+		return 0

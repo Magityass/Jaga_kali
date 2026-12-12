@@ -1,11 +1,12 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796801224
+::res://::1797044471
 air.gdshader::Shader::6526950604392708508::1796637291::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::695485295223078856::1796637291::1796710985::1::::<><><>0<>0<>73347c5a7cc13ed4d1f02ace1cbc5dc9<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-map_desa.tscn::PackedScene::7731925382443417133::1796716769::0::1::::<><><>0<>0<><>::uid://dx3llqrm4qw61::::res://assets/latar/desa bersihh.jpeg<>uid://5en5nymtmssh::::res://script/map_desa.gd<>uid://ddja4kplfcxlm::::res://tscn/objek_sungai.tscn<>uid://bsva5xjwkeuvy::::res://tscn/erin.tscn<>uid://dsiqd2jwr3338::::res://tscn/camar.tscn<>uid://dka2rm102jel4::::res://assets/env/effect sungai/air.png<>uid://c5rym2ngskvmy::::res://tscn/awan.tscn
+map_desa.tscn::PackedScene::7731925382443417133::1797044450::0::1::::<><><>0<>0<><>::uid://dx3llqrm4qw61::::res://assets/latar/desa bersihh.jpeg<>uid://5en5nymtmssh::::res://script/map_desa.gd<>uid://ddja4kplfcxlm::::res://tscn/objek_sungai.tscn<>uid://bsva5xjwkeuvy::::res://tscn/erin.tscn<>uid://dsiqd2jwr3338::::res://tscn/camar.tscn<>uid://dka2rm102jel4::::res://assets/env/effect sungai/air.png<>uid://c5rym2ngskvmy::::res://tscn/awan.tscn<>uid://dcvksivflnwy4::::res://tscn/tong_sampah.tscn<>uid://bbut2f5cg1563::::res://assets/env/papan_pembatas.png
 README.md::TextFile::-1::1796637342::0::1::::<><><>0<>0<><>::
 ::res://assets/::1796637291
-::res://assets/env/::1796710952
+::res://assets/env/::1797041442
+papan_pembatas.png::CompressedTexture2D::2499099230771153698::1797041390::1797041442::1::::<><><>0<>0<>f7a0b5273fc620ed5975ea90cac36d78<>res://.godot/imported/papan_pembatas.png-3404fa4786a1f2be57f958a4d3ca1f63.ctex::
 ::res://assets/env/awan/::1796637291
 Lembar Sprite Awan Pastel 4×3.png::CompressedTexture2D::5188889522052782253::1796637291::1796637291::1::::<><><>0<>0<>a5e38e08420a10b0ae92f9d61b56a2e4<>res://.godot/imported/Lembar Sprite Awan Pastel 4×3.png-ee1588cdb33b2ad47cb864fa9d25abe0.ctex::
 ::res://assets/env/camar/::1796637291
@@ -37,18 +38,20 @@ Tempat Sampah Daur Ulang Kuning.png::CompressedTexture2D::8437931486470770108::1
 03_front_idle_2048x1536.png::CompressedTexture2D::1481669548513960327::1796637291::1796637291::1::::<><><>0<>0<>4d9591ddcf4ad850173a1b97e17b8360<>res://.godot/imported/03_front_idle_2048x1536.png-f6a8798d58735491efbd45bf03bd5027.ctex::
 04_front_walk_2048x1536.png::CompressedTexture2D::3966578241907044723::1796637291::1796637291::1::::<><><>0<>0<>b9e6d48c7b8297065cc5c472e6265265<>res://.godot/imported/04_front_walk_2048x1536.png-c5ffdbdafc1a3e678b26ae577ab4863c.ctex::
 05_back_walk_2048x1536.png::CompressedTexture2D::8882362902448298596::1796637291::1796637291::1::::<><><>0<>0<>d0368c8504a09f1d623a3e8617f401fd<>res://.godot/imported/05_back_walk_2048x1536.png-437ef553b0ced2605361daca21631bd3.ctex::
-::res://assets/latar/::1796637291
+::res://assets/latar/::1797040844
+bg_kotor_50.png::CompressedTexture2D::1296974652692763403::1797040831::1797040844::1::::<><><>0<>0<>5de3ef8e3419f4d389a07c3ebc66edff<>res://.godot/imported/bg_kotor_50.png-ac2be6328ececfc1f86828dc9b50781b.ctex::
+bg_kotor_100.png::CompressedTexture2D::388876536780071199::1797040722::1797040732::1::::<><><>0<>0<>b9774ce74e871f13bb9cefae49f5b00c<>res://.godot/imported/bg_kotor_100.png-5ec0767706a08c415dde09b93b5161c9.ctex::
 desa bersihh.jpeg::CompressedTexture2D::8832096429741018272::1796637291::1796637291::1::::<><><>0<>0<>5529884ef41c188a7b1d967ee5ba5d46<>res://.godot/imported/desa bersihh.jpeg-6204ba3e02bd57d6de6ed4f3daf489c8.ctex::
-::res://script/::1796712092
+::res://script/::1797044418
 awan.gd::GDScript::6725371510833570003::1796637291::0::1::::<>Node2D<><>0<>0<><>::
 camar.gd::GDScript::6099277699321406723::1796637291::0::1::::<>CharacterBody2D<><>0<>0<><>::
-erin.gd::GDScript::2565399361035590013::1796710952::0::1::::<>CharacterBody2D<><>0<>0<><>::
-map_desa.gd::GDScript::2114766435330287939::1796702065::0::1::::<>Node2D<><>0<>0<><>::
-objek_sungai.gd::GDScript::4117434619915567403::1796712092::0::1::::<>Area2D<><>0<>0<><>::
-tongsampah.gd::GDScript::2854521509668174623::1796637291::0::1::::<>Area2D<><>0<>0<><>::
-::res://tscn/::1796710952
+erin.gd::GDScript::2565399361035590013::1797039652::0::1::::<>CharacterBody2D<><>0<>0<><>::
+map_desa.gd::GDScript::2114766435330287939::1797043429::0::1::::<>Node2D<><>0<>0<><>::
+objek_sungai.gd::GDScript::4117434619915567403::1797044418::0::1::::<>Area2D<><>0<>0<><>::
+tongsampah.gd::GDScript::2854521509668174623::1797039656::0::1::::<>Area2D<><>0<>0<><>::
+::res://tscn/::1797039763
 awan.tscn::PackedScene::6915081174209439348::1796637291::0::1::::<><><>0<>0<><>::uid://cf6sitxi6l3yf::::res://assets/env/awan/Lembar Sprite Awan Pastel 4×3.png<>uid://c2225eo8oht3x::::res://script/awan.gd
 camar.tscn::PackedScene::8440154520919466937::1796637291::0::1::::<><><>0<>0<><>::uid://cmes8nofjgiyx::::res://assets/env/camar/Lembar Sprite Burung Camar Terbang.png<>uid://cs5shh0yuyoal::::res://script/camar.gd
 erin.tscn::PackedScene::3693226598783502962::1796710952::0::1::::<><><>0<>0<><>::uid://bcsx0uc2vq7cj::::res://script/erin.gd<>uid://dysxhpqls54d1::::res://assets/erin/05_back_walk_2048x1536.png<>uid://bwro71r1dkwp4::::res://assets/erin/04_front_walk_2048x1536.png<>uid://vdy47on3xnnb::::res://assets/erin/03_front_idle_2048x1536.png<>uid://bie8f8miof6my::::res://assets/erin/01_side_idle_2048x1536.png<>uid://bf5gjtfa17dyq::::res://assets/erin/02_side_walk_2048x1536.png
-objek_sungai.tscn::PackedScene::7388460318715324894::1796710952::0::1::::<><><>0<>0<><>::uid://bywrst5tbq3f8::::res://script/objek_sungai.gd<>uid://cv5kqh0ppxjhb::::res://assets/env/sampah/Props_Sampah_Ban_v1.png<>uid://b43c7ylo704jg::::res://assets/env/sampah/Props_Sampah_Botolkaca_v1.png<>uid://c23mw3facik33::::res://assets/env/sampah/Props_Sampah_BotolPlastik_v1.png<>uid://cj327h3nh7i6v::::res://assets/env/sampah/Props_Sampah_BotolPlastik_v2.png<>uid://dlbnfryiwnik::::res://assets/env/sampah/props_sampah_bungkus_snack_v1.png<>uid://dc53frqeep4jg::::res://assets/env/sampah/Props_Sampah_Kaleng_v1(1).png<>uid://hvvlivkblxc7::::res://assets/env/sampah/Props_Sampah_Kaleng_v1.png<>uid://ce4r3hsmuuo0h::::res://assets/env/sampah/Props_Sampah_KresekHitam_v1.png<>uid://b7iku4dwe67io::::res://assets/env/sampah/Props_Sampah_KresekHitam_v2.png<>uid://ctba4e55ivrhi::::res://assets/env/sampah/Props_Sampah_KresekPutih_v1.png
-tong_sampah.tscn::PackedScene::7343631438278683933::1796637291::0::1::::<><><>0<>0<><>::uid://bgw0s1mgxaigd::::res://script/tongsampah.gd<>uid://fbtoq7oe5fch::::res://assets/env/tong sampah/Ikon Tempat Sampah Daur Ulang Hijau.png
+objek_sungai.tscn::PackedScene::7388460318715324894::1797039424::0::1::::<><><>0<>0<><>::uid://bywrst5tbq3f8::::res://script/objek_sungai.gd<>uid://cv5kqh0ppxjhb::::res://assets/env/sampah/Props_Sampah_Ban_v1.png<>uid://b43c7ylo704jg::::res://assets/env/sampah/Props_Sampah_Botolkaca_v1.png<>uid://c23mw3facik33::::res://assets/env/sampah/Props_Sampah_BotolPlastik_v1.png<>uid://cj327h3nh7i6v::::res://assets/env/sampah/Props_Sampah_BotolPlastik_v2.png<>uid://dlbnfryiwnik::::res://assets/env/sampah/props_sampah_bungkus_snack_v1.png<>uid://hvvlivkblxc7::::res://assets/env/sampah/Props_Sampah_Kaleng_v1.png<>uid://dc53frqeep4jg::::res://assets/env/sampah/Props_Sampah_Kaleng_v1(1).png<>uid://ce4r3hsmuuo0h::::res://assets/env/sampah/Props_Sampah_KresekHitam_v1.png<>uid://b7iku4dwe67io::::res://assets/env/sampah/Props_Sampah_KresekHitam_v2.png<>uid://ctba4e55ivrhi::::res://assets/env/sampah/Props_Sampah_KresekPutih_v1.png<>uid://dap84smyqdmpe::::res://assets/env/sampah/Props_Sampah_SisaMknn_v1.png<>uid://n5n5i72mulb::::res://assets/env/sampah/Props_Sampah_Styrofoam_v1.png<>uid://cv2je4dd6bc4g::::res://assets/env/sampah/Props_Sampah_Styrofoam_v2.png<>uid://bqk2h538m2aee::::res://assets/env/sampah/Props_Sampah_tempatmakan_v1.png
+tong_sampah.tscn::PackedScene::7343631438278683933::1797039763::0::1::::<><><>0<>0<><>::uid://bgw0s1mgxaigd::::res://script/tongsampah.gd<>uid://fbtoq7oe5fch::::res://assets/env/tong sampah/Ikon Tempat Sampah Daur Ulang Hijau.png
