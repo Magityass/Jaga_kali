@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://disj816c7wl61"]
+
+[ext_resource type="Texture2D" uid="uid://dcxbh8ta68xkw" path="res://assets/env/gambar/bg mainmenu.jpeg" id="1_jufpn"]
+[ext_resource type="Script" uid="uid://i4yi8knba62f" path="res://script/main_menu.gd" id="1_lf5xi"]
+[ext_resource type="Texture2D" uid="uid://cbnw4sahfmtg3" path="res://assets/env/gambar/Logo.png" id="2_b6qi2"]
+[ext_resource type="Texture2D" uid="uid://bterb7bk7v34k" path="res://assets/env/gambar/button mulai.png" id="3_4wa2v"]
+[ext_resource type="Texture2D" uid="uid://dj1r82yqftcdu" path="res://assets/env/gambar/button carabermain.png" id="4_nfaoi"]
+[ext_resource type="Texture2D" uid="uid://dgr1i5r1txm2w" path="res://assets/env/gambar/button Keluar.png" id="5_lf5xi"]
+
+[node name="MainMenu" type="Control" unique_id=170464794]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -3.0
+offset_right = -63.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lf5xi")
+gameplay_scene = "uid://difnxfx05oa82"
+
+[node name="Background" type="TextureRect" parent="." unique_id=133685641]
+custom_minimum_size = Vector2(1152, 648)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_jufpn")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1334658639]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=255861156]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Logo" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=1494243925]
+custom_minimum_size = Vector2(880, 450)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_b6qi2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnMulai" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=661738352]
+custom_minimum_size = Vector2(680, 160)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture_normal = ExtResource("3_4wa2v")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnCaraBermain" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=144790778]
+custom_minimum_size = Vector2(560, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture_normal = ExtResource("4_nfaoi")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/BtnCaraBermain" unique_id=999355789]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.2036809, 0.20368093, 0.2036809, 1)
+theme_override_font_sizes/font_size = 40
+text = "CARA BERMAIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnKeluar" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=2028287451]
+custom_minimum_size = Vector2(560, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture_normal = ExtResource("5_lf5xi")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/BtnKeluar" unique_id=347922933]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.1663743, 0.1663743, 0.1663743, 1)
+theme_override_font_sizes/font_size = 40
+text = "KELUAR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnOption" type="TextureButton" parent="." unique_id=692428042]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -88.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 88.0
+grow_horizontal = 0
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/BtnMulai" to="." method="_on_btn_mulai_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/BtnCaraBermain" to="." method="_on_btn_cara_bermain_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/BtnKeluar" to="." method="_on_btn_keluar_pressed"]
+[connection signal="pressed" from="BtnOption" to="." method="_on_btn_option_pressed"]
