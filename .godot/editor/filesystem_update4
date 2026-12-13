@@ -1,2 +1,3 @@
-res://tscn/MainMenu.tscn
-res://script/main_menu.gd
+res://script/objek_sungai.gd
+res://script/erin.gd
+res://map_desa.tscn

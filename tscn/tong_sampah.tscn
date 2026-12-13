@@ -4,14 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://fbtoq7oe5fch" path="res://assets/env/tong sampah/Ikon Tempat Sampah Daur Ulang Hijau.png" id="2_d0vk5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_at4ko"]
+size = Vector2(80, 100)
 
 [node name="tongsampah" type="Area2D" unique_id=970251708]
 script = ExtResource("1_swryo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1593656846]
-position = Vector2(2.9999695, -94.00003)
+position = Vector2(0, -50)
 scale = Vector2(0.18899521, 0.18899521)
 texture = ExtResource("2_d0vk5")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2067021568]
+position = Vector2(0, -50)
 shape = SubResource("RectangleShape2D_at4ko")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

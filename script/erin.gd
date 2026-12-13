@@ -13,6 +13,10 @@ enum MoveState { IDLE, TAP_STEP, WALK_HOLD }
 @export var front_idle_anim: String = "idle depan"
 @export var front_idle_frame: int = 0
 @export var idle_fps: float = 5.0
+@export var batas_air_atas: float = 320.0
+@export var batas_air_bawah: float = 620.0
+@export_range(0.0, 0.8, 0.02) var rasio_potong_air: float = 0.28
+@export var offset_terendam_y: float = 55.0
 
 @onready var anim: AnimatedSprite2D = $"animasi"
 
@@ -22,9 +26,81 @@ var _tap_timer: float = 0.0
 var _last_facing: Vector2 = Vector2.RIGHT
 const HOLD_THRESHOLD: float = 0.16
 
+var _sedang_terjun: bool = false
+var _posisi_asal_terjun: Vector2 = Vector2.ZERO
+var _terjun_tween: Tween
+var _shader_clip_material: ShaderMaterial
+var _anim_pos_normal: Vector2 = Vector2.ZERO
+var _clip_saat_ini: float = 0.0
+
+const CLIP_SHADER_CODE: String = """
+shader_type canvas_item;
+
+uniform float clip_ratio : hint_range(0.0, 1.0) = 0.0;
+uniform float frame_height = 512.0;
+
+varying float v_local_y;
+
+void vertex() {
+	v_local_y = VERTEX.y;
+}
+
+void fragment() {
+	if (clip_ratio > 0.001) {
+		float cutoff_y = mix(frame_height * 0.5, -frame_height * 0.5, clip_ratio);
+		if (v_local_y > cutoff_y) {
+			discard;
+		}
+	}
+	COLOR = texture(TEXTURE, UV);
+}
+"""
+
 func _ready() -> void:
+	if not is_in_group("player"):
+		add_to_group("player")
+	if anim != null:
+		_anim_pos_normal = anim.position
 	_setup_anim_defaults()
+	_setup_clip_shader()
 	_enter_idle()
+
+func _setup_clip_shader() -> void:
+	if anim == null:
+		return
+	var shader := Shader.new()
+	shader.code = CLIP_SHADER_CODE
+	_shader_clip_material = ShaderMaterial.new()
+	_shader_clip_material.shader = shader
+	_shader_clip_material.set_shader_parameter("clip_ratio", 0.0)
+	_shader_clip_material.set_shader_parameter("frame_height", _get_current_frame_height())
+	anim.material = _shader_clip_material
+
+func _get_current_frame_height() -> float:
+	if anim != null and anim.sprite_frames != null and anim.sprite_frames.has_animation(anim.animation):
+		var tex := anim.sprite_frames.get_frame_texture(anim.animation, anim.frame)
+		if tex != null:
+			return max(1.0, tex.get_size().y)
+	return 512.0
+
+func _set_clip_ratio(rasio: float) -> void:
+	_clip_saat_ini = clamp(rasio, 0.0, 1.0)
+	if _shader_clip_material == null:
+		return
+	_shader_clip_material.set_shader_parameter("frame_height", _get_current_frame_height())
+	_shader_clip_material.set_shader_parameter("clip_ratio", _clip_saat_ini)
+
+func _di_dalam_air() -> bool:
+	return global_position.y >= batas_air_atas and global_position.y <= batas_air_bawah
+
+func _perbarui_status_air(delta: float) -> void:
+	var di_air := _di_dalam_air()
+	var target_clip: float = rasio_potong_air if di_air else 0.0
+	var target_y: float = _anim_pos_normal.y + (offset_terendam_y if di_air else 0.0)
+	var kecepatan_transisi: float = min(1.0, 14.0 * delta)
+	_set_clip_ratio(lerp(_clip_saat_ini, target_clip, kecepatan_transisi))
+	if anim != null:
+		anim.position.y = lerp(anim.position.y, target_y, kecepatan_transisi)
 
 func _setup_anim_defaults() -> void:
 	if anim == null or anim.sprite_frames == null:
@@ -38,6 +114,8 @@ func _setup_anim_defaults() -> void:
 			anim.sprite_frames.set_animation_loop(idle_name, true)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _sedang_terjun:
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var dir := _get_single_axis_dir_from_event(event)
 		if dir != Vector2.ZERO:
@@ -47,6 +125,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			_do_single_tap(dir)
 
 func _physics_process(delta: float) -> void:
+	_perbarui_status_air(delta)
+
+	if _sedang_terjun:
+		velocity = Vector2.ZERO
+		return
+
 	var dir := _get_held_dir()
 
 	if dir != Vector2.ZERO:
@@ -176,14 +260,65 @@ func _get_held_dir() -> Vector2:
 	return vec.normalized() if vec != Vector2.ZERO else Vector2.ZERO
 
 var jumlah_sampah_terkumpul: int = 0
+var inventaris_sampah: Dictionary = {
+	"organik": 0,
+	"anorganik": 0,
+	"residu": 0
+}
 
-func ambil_sampah(kategori: String) -> void:
+func ambil_sampah(kategori: String, posisi_sampah: Vector2 = Vector2.INF) -> void:
+	if not inventaris_sampah.has(kategori):
+		inventaris_sampah[kategori] = 0
+	inventaris_sampah[kategori] += 1
 	jumlah_sampah_terkumpul += 1
-	print("Erin mengambil sampah ", kategori, " | Total: ", jumlah_sampah_terkumpul)
-	
-	# Arahkan hadap Erin ke posisi sampah yang diklik
-	var posisi_mouse = get_global_mouse_position()
-	if has_node("AnimatedSprite2D"):
-		$AnimatedSprite2D.flip_h = posisi_mouse.x < global_position.x
-	elif has_node("Sprite2D"):
-		$Sprite2D.flip_h = posisi_mouse.x < global_position.x
+	print("Erin mengambil sampah ", kategori, " | Total: ", jumlah_sampah_terkumpul, " | Inventaris: ", inventaris_sampah)
+
+	var target_pos: Vector2 = posisi_sampah if posisi_sampah != Vector2.INF else get_global_mouse_position()
+	var arah := target_pos - global_position
+	if anim != null and abs(arah.x) > 4.0:
+		anim.flip_h = arah.x < 0.0
+		_last_facing = Vector2(sign(arah.x), 0.0)
+
+	# Jika Erin sudah berada tepat di dekat sampah (misal berjalan ke sungai), ambil langsung tanpa menarik balik ke darat
+	if arah.length() <= 70.0 and not _sedang_terjun:
+		return
+
+	if not _sedang_terjun:
+		_posisi_asal_terjun = global_position
+
+	_sedang_terjun = true
+	velocity = Vector2.ZERO
+	_hold_timer = 0.0
+	_tap_timer = 0.0
+
+	if _terjun_tween != null and _terjun_tween.is_valid():
+		_terjun_tween.kill()
+
+	if anim != null:
+		if _has_anim(down_walk_anim):
+			_play_loop_anim(down_walk_anim)
+		elif _has_anim(side_walk_anim):
+			_play_loop_anim(side_walk_anim)
+
+	_terjun_tween = create_tween()
+	_terjun_tween.set_trans(Tween.TRANS_QUAD)
+	_terjun_tween.set_ease(Tween.EASE_OUT)
+	_terjun_tween.tween_property(self, "global_position", target_pos, 0.16)
+	_terjun_tween.tween_interval(0.08)
+	_terjun_tween.set_ease(Tween.EASE_IN_OUT)
+	_terjun_tween.tween_property(self, "global_position", _posisi_asal_terjun, 0.20)
+	_terjun_tween.finished.connect(func() -> void:
+		_sedang_terjun = false
+		_enter_idle()
+	, CONNECT_ONE_SHOT)
+
+func buang_sampah(kategori_bin: String) -> int:
+	var jumlah = inventaris_sampah.get(kategori_bin, 0)
+	if jumlah > 0:
+		inventaris_sampah[kategori_bin] = 0
+		jumlah_sampah_terkumpul -= jumlah
+		print("Erin membuang ", jumlah, " sampah kategori ", kategori_bin, " ke tong sampah! Sisa total: ", jumlah_sampah_terkumpul)
+		return jumlah
+	else:
+		print("Tidak ada sampah kategori ", kategori_bin, " di inventaris Erin untuk dibuang.")
+		return 0
