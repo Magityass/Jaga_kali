@@ -20,6 +20,7 @@ var jalur_terakhir: int = -1
 var total_sampah_lewat: int = 0
 var _sampah_tercatat: Dictionary = {}
 var _bg_tween: Tween
+var _tahap_latar_aktif: int = -1
 
 func _ready() -> void:
 	_siapkan_lapisan_latar()
@@ -97,27 +98,26 @@ func _update_ui_labels() -> void:
 	if label_diambil != null:
 		label_diambil.text = "Sampah Diambil: %d" % jumlah_sampah_diambil
 
-func _update_background_transition(instan: bool = false) -> void:
-	var target_50: float = 0.0
-	var target_100: float = 0.0
-
+func _hitung_tahap_latar() -> int:
 	if total_sampah_lewat >= 10:
-		target_50 = 0.0
-		target_100 = 1.0
-	elif total_sampah_lewat >= 5:
-		target_50 = 1.0
-		target_100 = 0.0
-	else:
-		target_50 = 0.0
-		target_100 = 0.0
+		return 2
+	if total_sampah_lewat >= 5:
+		return 1
+	return 0
 
-	if desa_kotor_50 != null and target_50 > 0.0:
-		desa_kotor_50.visible = true
-	if desa_kotor_100 != null and target_100 > 0.0:
-		desa_kotor_100.visible = true
+func _update_background_transition(instan: bool = false) -> void:
+	var tahap_baru: int = _hitung_tahap_latar()
+	if not instan and tahap_baru == _tahap_latar_aktif:
+		return
+
+	var tahap_lama: int = _tahap_latar_aktif
+	_tahap_latar_aktif = tahap_baru
 
 	if _bg_tween != null and _bg_tween.is_valid():
 		_bg_tween.kill()
+
+	var target_50: float = 1.0 if tahap_baru == 1 else 0.0
+	var target_100: float = 1.0 if tahap_baru == 2 else 0.0
 
 	if instan:
 		if desa_kotor_50 != null:
@@ -129,19 +129,37 @@ func _update_background_transition(instan: bool = false) -> void:
 		return
 
 	_bg_tween = create_tween()
-	_bg_tween.set_parallel(true)
 	_bg_tween.set_trans(Tween.TRANS_SINE)
 	_bg_tween.set_ease(Tween.EASE_IN_OUT)
 
-	if desa_kotor_50 != null:
-		_bg_tween.tween_property(desa_kotor_50, "modulate:a", target_50, durasi_transisi_latar)
-	if desa_kotor_100 != null:
-		_bg_tween.tween_property(desa_kotor_100, "modulate:a", target_100, durasi_transisi_latar)
+	# Transisi hanya antara 2 lapisan aktif agar tidak menumpuk lapisan setengah transparan
+	if tahap_baru == 2:
+		if desa_kotor_100 != null:
+			desa_kotor_100.visible = true
+			_bg_tween.tween_property(desa_kotor_100, "modulate:a", 1.0, durasi_transisi_latar)
+	elif tahap_baru == 1:
+		if desa_kotor_50 != null:
+			desa_kotor_50.visible = true
+			if tahap_lama == 2 and desa_kotor_100 != null and desa_kotor_100.visible:
+				desa_kotor_50.modulate.a = 1.0
+				_bg_tween.tween_property(desa_kotor_100, "modulate:a", 0.0, durasi_transisi_latar)
+			else:
+				_bg_tween.tween_property(desa_kotor_50, "modulate:a", 1.0, durasi_transisi_latar)
+	else:
+		if desa_kotor_100 != null and desa_kotor_100.visible and desa_kotor_100.modulate.a > 0.001:
+			if desa_kotor_50 != null:
+				desa_kotor_50.modulate.a = 0.0
+				desa_kotor_50.visible = false
+			_bg_tween.tween_property(desa_kotor_100, "modulate:a", 0.0, durasi_transisi_latar)
+		elif desa_kotor_50 != null and desa_kotor_50.visible and desa_kotor_50.modulate.a > 0.001:
+			_bg_tween.tween_property(desa_kotor_50, "modulate:a", 0.0, durasi_transisi_latar)
 
 	_bg_tween.finished.connect(func() -> void:
 		if desa_kotor_50 != null:
+			desa_kotor_50.modulate.a = target_50
 			desa_kotor_50.visible = target_50 > 0.001
 		if desa_kotor_100 != null:
+			desa_kotor_100.modulate.a = target_100
 			desa_kotor_100.visible = target_100 > 0.001
 	, CONNECT_ONE_SHOT)
 

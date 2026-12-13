@@ -24,12 +24,15 @@ var batas_x: float = 380.0
 
 func _ready() -> void:
 	_y_awal = position.y
+	input_pickable = true
 
 	if sprite != null:
 		sprite.region_enabled = true
 
 	if not area_entered.is_connected(_on_area_entered):
 		area_entered.connect(_on_area_entered)
+	if not body_entered.is_connected(_on_body_entered):
+		body_entered.connect(_on_body_entered)
 
 	_cari_batas_x()
 
@@ -104,9 +107,9 @@ func siapkan_sampah(kec_baru: float, indeks_jalur: int) -> void:
 		if col != null and col.shape != null:
 			col.shape = col.shape.duplicate()
 			if col.shape is CircleShape2D:
-				(col.shape as CircleShape2D).radius = max(ukuran_asli.x, tinggi_terpotong) * 0.4 * skala_normal.x
+				(col.shape as CircleShape2D).radius = max(28.0, max(ukuran_asli.x, tinggi_terpotong) * 0.5 * skala_normal.x)
 			elif col.shape is RectangleShape2D:
-				(col.shape as RectangleShape2D).size = Vector2(ukuran_asli.x, tinggi_terpotong) * skala_normal
+				(col.shape as RectangleShape2D).size = (Vector2(ukuran_asli.x, tinggi_terpotong) * skala_normal).max(Vector2(48.0, 48.0))
 
 func ambil_ukuran_target(nama_file: String) -> float:
 	if "ban" in nama_file or "styrofoam" in nama_file:
@@ -160,35 +163,47 @@ func _on_mouse_exited() -> void:
 		sprite.modulate = Color.WHITE
 		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
+func _on_body_entered(body: Node2D) -> void:
+	if sedang_diambil:
+		return
+	if body != null and body.is_in_group("player"):
+		_mulai_diambil(body)
+
 func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if sedang_diambil:
 		return
 
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		sedang_diambil = true
-		kecepatan = 0.0
-		sudah_lewat_batas = false
-		kursor_di_atas = false
+		var player := get_tree().get_first_node_in_group("player") as Node2D
+		_mulai_diambil(player)
 
-		if sprite != null:
-			sprite.modulate = Color.WHITE
+func _mulai_diambil(player: Node2D) -> void:
+	if sedang_diambil:
+		return
+	sedang_diambil = true
+	kecepatan = 0.0
+	sudah_lewat_batas = false
+	kursor_di_atas = false
 
-		Input.set_default_cursor_shape(Input.CURSOR_ARROW)
+	if sprite != null:
+		sprite.modulate = Color.WHITE
 
-		var col := get_node_or_null("CollisionShape2D") as CollisionShape2D
-		if col != null:
-			col.set_deferred("disabled", true)
+	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
-		target_player = get_tree().get_first_node_in_group("player") as Node2D
-		if target_player != null and target_player.has_method("ambil_sampah"):
-			if target_player.get_method_argument_count("ambil_sampah") >= 2:
-				target_player.ambil_sampah(jenis_sampah, global_position)
-			else:
-				target_player.ambil_sampah(jenis_sampah)
+	var col := get_node_or_null("CollisionShape2D") as CollisionShape2D
+	if col != null:
+		col.set_deferred("disabled", true)
 
-		var root_scene := get_tree().current_scene
-		if root_scene != null and root_scene.has_method("_update_visual_desa"):
-			root_scene._update_visual_desa()
+	target_player = player
+	if target_player != null and target_player.has_method("ambil_sampah"):
+		if target_player.get_method_argument_count("ambil_sampah") >= 2:
+			target_player.ambil_sampah(jenis_sampah, global_position)
+		else:
+			target_player.ambil_sampah(jenis_sampah)
+
+	var root_scene := get_tree().current_scene
+	if root_scene != null and root_scene.has_method("_update_visual_desa"):
+		root_scene._update_visual_desa()
 
 func _exit_tree() -> void:
 	if kursor_di_atas:
