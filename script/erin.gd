@@ -282,25 +282,25 @@ func _has_anim(anim_name: String) -> bool:
 	return anim != null and anim.sprite_frames != null and anim.sprite_frames.has_animation(anim_name)
 
 func _get_single_axis_dir_from_event(event: InputEventKey) -> Vector2:
-	if event.is_action("kiri") or event.is_action("ui_left") or event.keycode == KEY_LEFT:
+	if event.is_action("kiri") or event.is_action("ui_left") or event.keycode == KEY_LEFT or event.keycode == KEY_A:
 		return Vector2.LEFT
-	if event.is_action("kanan") or event.is_action("ui_right") or event.keycode == KEY_RIGHT:
+	if event.is_action("kanan") or event.is_action("ui_right") or event.keycode == KEY_RIGHT or event.keycode == KEY_D:
 		return Vector2.RIGHT
-	if event.is_action("atas") or event.is_action("ui_up") or event.keycode == KEY_UP:
+	if event.is_action("atas") or event.is_action("ui_up") or event.keycode == KEY_UP or event.keycode == KEY_W:
 		return Vector2.UP
-	if event.is_action("bawah") or event.is_action("ui_down") or event.keycode == KEY_DOWN:
+	if event.is_action("bawah") or event.is_action("ui_down") or event.keycode == KEY_DOWN or event.keycode == KEY_S:
 		return Vector2.DOWN
 	return Vector2.ZERO
 
 func _get_held_dir() -> Vector2:
 	var vec := Vector2.ZERO
-	if Input.is_action_pressed("kiri") or Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_LEFT):
+	if Input.is_action_pressed("kiri") or Input.is_action_pressed("ui_left") or Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_A):
 		vec.x -= 1.0
-	if Input.is_action_pressed("kanan") or Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_RIGHT):
+	if Input.is_action_pressed("kanan") or Input.is_action_pressed("ui_right") or Input.is_key_pressed(KEY_RIGHT) or Input.is_key_pressed(KEY_D):
 		vec.x += 1.0
-	if Input.is_action_pressed("atas") or Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_UP):
+	if Input.is_action_pressed("atas") or Input.is_action_pressed("ui_up") or Input.is_key_pressed(KEY_UP) or Input.is_key_pressed(KEY_W):
 		vec.y -= 1.0
-	if Input.is_action_pressed("bawah") or Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_DOWN):
+	if Input.is_action_pressed("bawah") or Input.is_action_pressed("ui_down") or Input.is_key_pressed(KEY_DOWN) or Input.is_key_pressed(KEY_S):
 		vec.y += 1.0
 	return vec.normalized() if vec != Vector2.ZERO else Vector2.ZERO
 

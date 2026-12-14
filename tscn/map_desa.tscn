@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bbut2f5cg1563" path="res://assets/env/papan_pembatas.png" id="9_papan"]
 [ext_resource type="Texture2D" uid="uid://sqi8onnbwirj" path="res://assets/latar/bg_kotor_50.png" id="10_k50"]
 [ext_resource type="Texture2D" uid="uid://fsm0fe7etqw2" path="res://assets/latar/bg_kotor_100.png" id="11_k100"]
+[ext_resource type="Texture2D" path="res://assets/env/HUD/UI_Statistik.png" id="12_uistat"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vlimit"]
 size = Vector2(24, 441)
@@ -20,6 +21,13 @@ size = Vector2(144, 826)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_at4ko"]
 size = Vector2(2431, 91)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uistat"]
+texture = ExtResource("12_uistat")
+
+[sub_resource type="SystemFont" id="SystemFont_hud"]
+font_names = PackedStringArray("Segoe UI", "Arial", "Verdana", "Sans-Serif")
+font_weight = 800
 
 [node name="map desa" type="Node2D" unique_id=1188337]
 y_sort_enabled = true
@@ -71,7 +79,8 @@ scale = Vector2(1.4493407, 1.433404)
 texture = ExtResource("11_k100")
 
 [node name="PapanPembatas" type="Sprite2D" parent="." unique_id=123456789]
-position = Vector2(99, 235)
+z_index = 10
+position = Vector2(80, 850)
 scale = Vector2(0.08768522, 0.08768523)
 texture = ExtResource("9_papan")
 
@@ -182,36 +191,54 @@ kategori = "anorganik"
 
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1664663636]
 offset_left = 20.0
-offset_top = 20.0
-offset_right = 340.0
-offset_bottom = 160.0
+offset_top = 0.0
+offset_right = 500.0
+offset_bottom = 270.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_uistat")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel" unique_id=1104154718]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = 88.0
+offset_right = -72.0
+offset_bottom = -68.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 3
 alignment = 1
 
 [node name="LabelTerlewat" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=1205454728]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 18
 text = "Sampah Terlewat: 0 / 7"
 horizontal_alignment = 1
 
 [node name="LabelDiambil" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=536553295]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 18
 text = "Skor: 0"
 horizontal_alignment = 1
 
 [node name="LabelHighScore" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=536553297]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 18
 text = "High Score: 100"
 horizontal_alignment = 1
 
 [node name="LabelBawaan" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=536553296]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_fonts/font = SubResource("SystemFont_hud")
+theme_override_font_sizes/font_size = 18
 text = "Kantong: 0/5"
 horizontal_alignment = 1
 

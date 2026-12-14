@@ -6,8 +6,30 @@
 [ext_resource type="Texture2D" uid="uid://bterb7bk7v34k" path="res://assets/env/gambar/button mulai.png" id="3_4wa2v"]
 [ext_resource type="Texture2D" uid="uid://dj1r82yqftcdu" path="res://assets/env/gambar/button carabermain.png" id="4_nfaoi"]
 [ext_resource type="Texture2D" uid="uid://dgr1i5r1txm2w" path="res://assets/env/gambar/button Keluar.png" id="5_lf5xi"]
-[ext_resource type="Texture2D" path="res://assets/env/HUD/icon_volume_on.png" id="6_volon"]
+[ext_resource type="Texture2D" path="res://assets/env/HUD/btn_option.png" id="6_btnopt"]
 [ext_resource type="Texture2D" path="res://assets/env/HUD/Panduan Bermain Pilah Sampah Sungai.png" id="7_panduan"]
+[ext_resource type="Texture2D" path="res://assets/env/HUD/Popup_Settings.png" id="8_popupset"]
+[ext_resource type="Texture2D" path="res://assets/env/HUD/tombol_popup.png" id="9_tombolpopup"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_popupset"]
+texture = ExtResource("8_popupset")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tombol_normal"]
+texture = ExtResource("9_tombolpopup")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tombol_hover"]
+texture = ExtResource("9_tombolpopup")
+modulate_color = Color(1.08, 1.05, 0.98, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tombol_pressed"]
+texture = ExtResource("9_tombolpopup")
+modulate_color = Color(0.88, 0.84, 0.8, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tombol"]
+
+[sub_resource type="SystemFont" id="SystemFont_menu"]
+font_names = PackedStringArray("Segoe UI", "Arial", "Verdana", "Sans-Serif")
+font_weight = 800
 
 [node name="MainMenu" type="Control" unique_id=170464794]
 layout_mode = 3
@@ -114,12 +136,12 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -88.0
-offset_top = 24.0
+offset_left = -96.0
+offset_top = 20.0
 offset_right = -24.0
-offset_bottom = 88.0
+offset_bottom = 92.0
 grow_horizontal = 0
-texture_normal = ExtResource("6_volon")
+texture_normal = ExtResource("6_btnopt")
 ignore_texture_size = true
 stretch_mode = 5
 
@@ -139,12 +161,31 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -325.0
-offset_top = -190.0
-offset_right = 325.0
-offset_bottom = 190.0
+offset_left = -230.0
+offset_top = -275.0
+offset_right = 230.0
+offset_bottom = 275.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_popupset")
+
+[node name="LabelJudul" type="Label" parent="PopupOption/PanelOption" unique_id=520673693]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 95.0
+offset_top = 72.0
+offset_right = -95.0
+offset_bottom = 132.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 28
+text = "PENGATURAN"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="PopupOption/PanelOption" unique_id=100518379]
 layout_mode = 1
@@ -153,25 +194,23 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 45
-theme_override_constants/margin_top = 45
-theme_override_constants/margin_right = 35
-theme_override_constants/margin_bottom = 35
+theme_override_constants/margin_left = 92
+theme_override_constants/margin_top = 185
+theme_override_constants/margin_right = 92
+theme_override_constants/margin_bottom = 95
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PopupOption/PanelOption/MarginContainer" unique_id=1293319064]
 layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="LabelJudul" type="Label" parent="PopupOption/PanelOption/MarginContainer/VBoxContainer" unique_id=520673693]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "PENGATURAN"
-horizontal_alignment = 1
+theme_override_constants/separation = 22
+alignment = 1
 
 [node name="LabelVolume" type="Label" parent="PopupOption/PanelOption/MarginContainer/VBoxContainer" unique_id=1450658691]
 layout_mode = 2
+theme_override_colors/font_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_fonts/font = SubResource("SystemFont_menu")
 theme_override_font_sizes/font_size = 24
 text = "Volume Suara"
+horizontal_alignment = 1
 
 [node name="VolumeSlider" type="HSlider" parent="PopupOption/PanelOption/MarginContainer/VBoxContainer" unique_id=1156079062]
 layout_mode = 2
@@ -181,10 +220,20 @@ step = 0.05
 value = 1.0
 
 [node name="BtnTutupOption" type="Button" parent="PopupOption/PanelOption/MarginContainer/VBoxContainer" unique_id=540165821]
-custom_minimum_size = Vector2(220, 60)
+custom_minimum_size = Vector2(240, 58)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxTexture_tombol_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tombol_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tombol_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tombol")
 text = "TUTUP"
 
 [node name="PopupCaraBermain" type="ColorRect" parent="." unique_id=1928374650]

@@ -2,6 +2,28 @@
 
 [ext_resource type="Script" path="res://script/hasil_game.gd" id="1_hasil"]
 [ext_resource type="Texture2D" path="res://assets/scene/scene gagal.png" id="2_img"]
+[ext_resource type="Texture2D" path="res://assets/env/HUD/border_Scene_gagal2.png" id="3_border"]
+[ext_resource type="Texture2D" path="res://assets/env/HUD/tombol_popup.png" id="4_tombol"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gagal"]
+texture = ExtResource("3_border")
+
+[sub_resource type="SystemFont" id="SystemFont_gagal"]
+font_names = PackedStringArray("Segoe UI", "Arial", "Verdana", "Sans-Serif")
+font_weight = 800
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_normal"]
+texture = ExtResource("4_tombol")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_hover"]
+texture = ExtResource("4_tombol")
+modulate_color = Color(1.08, 1.05, 0.98, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_btn_pressed"]
+texture = ExtResource("4_tombol")
+modulate_color = Color(0.88, 0.84, 0.8, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_btn"]
 
 [node name="SceneGagal" type="Control"]
 layout_mode = 3
@@ -33,23 +55,24 @@ grow_vertical = 2
 [node name="Panel" type="Panel" parent="CenterContainer"]
 custom_minimum_size = Vector2(1150, 960)
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_gagal")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 36.0
-offset_top = 24.0
-offset_right = -36.0
-offset_bottom = -24.0
+offset_left = 155.0
+offset_top = 150.0
+offset_right = -155.0
+offset_bottom = -175.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="GambarHasil" type="TextureRect" parent="CenterContainer/Panel/VBoxContainer"]
-custom_minimum_size = Vector2(960, 560)
+custom_minimum_size = Vector2(480, 210)
 layout_mode = 2
 size_flags_vertical = 3
 texture = ExtResource("2_img")
@@ -58,42 +81,66 @@ stretch_mode = 5
 
 [node name="LabelJudul" type="Label" parent="CenterContainer/Panel/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 56
+theme_override_fonts/font = SubResource("SystemFont_gagal")
+theme_override_font_sizes/font_size = 44
 text = "GAGAL!"
 horizontal_alignment = 1
 
 [node name="LabelPesan" type="Label" parent="CenterContainer/Panel/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_fonts/font = SubResource("SystemFont_gagal")
+theme_override_font_sizes/font_size = 22
 text = "Sungai terlalu kotor dan skormu belum melampaui High Score."
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="LabelSkor" type="Label" parent="CenterContainer/Panel/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 36
+theme_override_fonts/font = SubResource("SystemFont_gagal")
+theme_override_font_sizes/font_size = 28
 text = "Skor Akhir: 0"
 horizontal_alignment = 1
 
 [node name="LabelHighScore" type="Label" parent="CenterContainer/Panel/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = SubResource("SystemFont_gagal")
+theme_override_font_sizes/font_size = 24
 text = "High Score: 100"
 horizontal_alignment = 1
 
 [node name="HBoxButtons" type="HBoxContainer" parent="CenterContainer/Panel/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 28
+theme_override_constants/separation = 24
 alignment = 1
 
 [node name="TombolRestart" type="Button" parent="CenterContainer/Panel/VBoxContainer/HBoxButtons"]
-custom_minimum_size = Vector2(280, 76)
+custom_minimum_size = Vector2(240, 62)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_gagal")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 text = "Restart"
 
 [node name="TombolReset" type="Button" parent="CenterContainer/Panel/VBoxContainer/HBoxButtons"]
-custom_minimum_size = Vector2(340, 76)
+custom_minimum_size = Vector2(290, 62)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_gagal")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 text = "Reset High Score"

@@ -20,6 +20,10 @@ const ScoreManager = preload("res://script/score_manager.gd")
 const TEX_BERSIH: Texture2D = preload("res://assets/latar/desa bersihh.jpeg")
 const TEX_KOTOR_50: Texture2D = preload("res://assets/latar/bg_kotor_50.png")
 const TEX_KOTOR_100: Texture2D = preload("res://assets/latar/bg_kotor_100.png")
+const TEX_PANEL_KANTONG: Texture2D = preload("res://assets/env/HUD/Panel kantong sampah.png")
+const TEX_BTN_OPTION: Texture2D = preload("res://assets/env/HUD/btn_option.png")
+const TEX_POPUP_SETTINGS: Texture2D = preload("res://assets/env/HUD/Popup_Settings.png")
+const TEX_TOMBOL_POPUP: Texture2D = preload("res://assets/env/HUD/tombol_popup.png")
 
 var jalur_terakhir: int = -1
 var total_sampah_lewat: int = 0
@@ -37,17 +41,24 @@ var _slot_panel: Array[Panel] = []
 var _peringatan_tween: Tween
 var _pause_overlay: ColorRect = null
 
+class _PauseKeyListener extends Node:
+	var _callback: Callable
+
+	func _init(cb: Callable) -> void:
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		_callback = cb
+
+	func _unhandled_input(event: InputEvent) -> void:
+		if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+			_callback.call()
+			get_viewport().set_input_as_handled()
+
 func _ready() -> void:
-	process_mode = Node.PROCESS_MODE_ALWAYS
 	ScoreManager.muat_high_score()
 	_siapkan_lapisan_latar()
 	_siapkan_preview_kantong()
 	_siapkan_pause_menu()
 	_update_visual_desa(true)
-
-func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
-		_toggle_pause()
 
 func _process(_delta: float) -> void:
 	_update_ui_labels()
@@ -159,11 +170,11 @@ func _update_ui_labels() -> void:
 	if label_terlewat != null:
 		label_terlewat.text = "Sampah Terlewat: %d / 7" % total_sampah_lewat
 		if total_sampah_lewat >= 5:
-			label_terlewat.add_theme_color_override("font_color", Color(1.0, 0.35, 0.35))
+			label_terlewat.add_theme_color_override("font_color", Color(0.75, 0.1, 0.1))
 		elif total_sampah_lewat >= 3:
-			label_terlewat.add_theme_color_override("font_color", Color(1.0, 0.78, 0.25))
+			label_terlewat.add_theme_color_override("font_color", Color(0.76, 0.36, 0.0))
 		else:
-			label_terlewat.add_theme_color_override("font_color", Color.WHITE)
+			label_terlewat.add_theme_color_override("font_color", Color(0.24, 0.14, 0.07))
 	if label_diambil != null:
 		var teks_combo: String = " | Combo x%d" % combo_saat_ini if combo_saat_ini >= 2 else ""
 		label_diambil.text = "Skor: %d (%d sortir)%s" % [skor_saat_ini, jumlah_sampah_disortir, teks_combo]
@@ -177,6 +188,12 @@ func _update_ui_labels() -> void:
 
 	_perbarui_preview_kantong(player)
 
+func _buat_font_hud() -> SystemFont:
+	var font := SystemFont.new()
+	font.font_names = PackedStringArray(["Segoe UI", "Arial", "Verdana", "Sans-Serif"])
+	font.font_weight = 800
+	return font
+
 func _siapkan_preview_kantong() -> void:
 	if canvas_layer == null:
 		return
@@ -184,48 +201,56 @@ func _siapkan_preview_kantong() -> void:
 	_panel_kantong = Panel.new()
 	_panel_kantong.anchor_left = 1.0
 	_panel_kantong.anchor_right = 1.0
-	_panel_kantong.offset_left = -410.0
-	_panel_kantong.offset_top = 20.0
+	_panel_kantong.offset_left = -480.0
+	_panel_kantong.offset_top = 14.0
 	_panel_kantong.offset_right = -20.0
-	_panel_kantong.offset_bottom = 140.0
+	_panel_kantong.offset_bottom = 192.0
+	var style_kantong := StyleBoxTexture.new()
+	style_kantong.texture = TEX_PANEL_KANTONG
+	_panel_kantong.add_theme_stylebox_override("panel", style_kantong)
 	canvas_layer.add_child(_panel_kantong)
 
-	var vbox := VBoxContainer.new()
-	vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
-	vbox.offset_left = 12.0
-	vbox.offset_top = 8.0
-	vbox.offset_right = -12.0
-	vbox.offset_bottom = -8.0
-	vbox.add_theme_constant_override("separation", 6)
-	_panel_kantong.add_child(vbox)
+	var font_hud := _buat_font_hud()
 
 	_label_judul_kantong = Label.new()
+	_label_judul_kantong.anchor_right = 1.0
+	_label_judul_kantong.offset_left = 115.0
+	_label_judul_kantong.offset_top = 38.0
+	_label_judul_kantong.offset_right = -115.0
+	_label_judul_kantong.offset_bottom = 72.0
 	_label_judul_kantong.text = "Kantong Sampah (0/5)"
 	_label_judul_kantong.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_label_judul_kantong.add_theme_font_size_override("font_size", 16)
-	vbox.add_child(_label_judul_kantong)
+	_label_judul_kantong.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_label_judul_kantong.add_theme_font_override("font", font_hud)
+	_label_judul_kantong.add_theme_font_size_override("font_size", 15)
+	_label_judul_kantong.add_theme_color_override("font_color", Color(0.24, 0.14, 0.07))
+	_panel_kantong.add_child(_label_judul_kantong)
 
 	var hbox := HBoxContainer.new()
+	hbox.anchor_right = 1.0
+	hbox.offset_left = 47.0
+	hbox.offset_top = 86.0
+	hbox.offset_right = -43.0
+	hbox.offset_bottom = 142.0
 	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	hbox.add_theme_constant_override("separation", 8)
-	vbox.add_child(hbox)
+	hbox.add_theme_constant_override("separation", 20)
+	_panel_kantong.add_child(hbox)
 
 	_slot_ikon.clear()
 	_slot_panel.clear()
 
 	for i in range(5):
 		var slot := Panel.new()
-		slot.custom_minimum_size = Vector2(64.0, 64.0)
+		slot.custom_minimum_size = Vector2(58.0, 56.0)
 
 		var style := StyleBoxFlat.new()
-		style.bg_color = Color(0.14, 0.16, 0.2, 0.85)
+		style.bg_color = Color(0.0, 0.0, 0.0, 0.0)
 		style.set_corner_radius_all(8)
 		if i == 0:
-			style.border_color = Color(0.95, 0.82, 0.25, 1.0)
+			style.border_color = Color(0.35, 0.72, 0.24, 0.95)
 			style.set_border_width_all(3)
 		else:
-			style.border_color = Color(0.45, 0.5, 0.58, 0.7)
-			style.set_border_width_all(2)
+			style.set_border_width_all(0)
 		slot.add_theme_stylebox_override("panel", style)
 		hbox.add_child(slot)
 
@@ -257,11 +282,11 @@ func _perbarui_preview_kantong(player: Node) -> void:
 	var jumlah: int = antrian.size()
 	if _label_judul_kantong != null:
 		if jumlah >= max_kapasitas:
-			_label_judul_kantong.text = "KANTONG PENUH (%d/%d)! Sortir dulu!" % [jumlah, max_kapasitas]
-			_label_judul_kantong.add_theme_color_override("font_color", Color(1.0, 0.45, 0.35))
+			_label_judul_kantong.text = "PENUH (%d/%d)! Sortir!" % [jumlah, max_kapasitas]
+			_label_judul_kantong.add_theme_color_override("font_color", Color(0.75, 0.1, 0.1))
 		else:
 			_label_judul_kantong.text = "Kantong Sampah (%d/%d)" % [jumlah, max_kapasitas]
-			_label_judul_kantong.add_theme_color_override("font_color", Color.WHITE)
+			_label_judul_kantong.add_theme_color_override("font_color", Color(0.24, 0.14, 0.07))
 
 	for i in range(_slot_ikon.size()):
 		var tex_rect: TextureRect = _slot_ikon[i]
@@ -314,10 +339,15 @@ func _cek_akhir_permainan() -> void:
 	await get_tree().create_timer(0.8).timeout
 	if not is_inside_tree():
 		return
-	if berhasil:
-		get_tree().change_scene_to_file("res://tscn/scene_berhasil.tscn")
+	var path_hasil: String = "res://tscn/scene_berhasil.tscn" if berhasil else "res://tscn/scene_gagal.tscn"
+	var scene_hasil := load(path_hasil) as PackedScene
+	if scene_hasil != null and canvas_layer != null:
+		get_tree().paused = true
+		var popup_hasil := scene_hasil.instantiate()
+		popup_hasil.process_mode = Node.PROCESS_MODE_ALWAYS
+		canvas_layer.add_child(popup_hasil)
 	else:
-		get_tree().change_scene_to_file("res://tscn/scene_gagal.tscn")
+		get_tree().change_scene_to_file(path_hasil)
 
 func _update_background_transition(instan: bool = false) -> void:
 	var tahap_baru: int = _hitung_tahap_latar()
@@ -413,14 +443,20 @@ func _siapkan_pause_menu() -> void:
 	if canvas_layer == null:
 		return
 
-	var btn_pause := Button.new()
-	btn_pause.text = "Pause (ESC)"
+	canvas_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_PauseKeyListener.new(_toggle_pause))
+
+	var btn_pause := TextureButton.new()
+	btn_pause.texture_normal = TEX_BTN_OPTION
+	btn_pause.ignore_texture_size = true
+	btn_pause.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	btn_pause.tooltip_text = "Pengaturan (ESC)"
 	btn_pause.anchor_left = 0.5
 	btn_pause.anchor_right = 0.5
-	btn_pause.offset_left = -75.0
-	btn_pause.offset_top = 20.0
-	btn_pause.offset_right = 75.0
-	btn_pause.offset_bottom = 58.0
+	btn_pause.offset_left = -36.0
+	btn_pause.offset_top = 16.0
+	btn_pause.offset_right = 36.0
+	btn_pause.offset_bottom = 88.0
 	btn_pause.process_mode = Node.PROCESS_MODE_ALWAYS
 	btn_pause.pressed.connect(_toggle_pause)
 	canvas_layer.add_child(btn_pause)
@@ -437,48 +473,86 @@ func _siapkan_pause_menu() -> void:
 	_pause_overlay.add_child(center)
 
 	var panel := Panel.new()
-	panel.custom_minimum_size = Vector2(420.0, 320.0)
+	panel.custom_minimum_size = Vector2(460.0, 550.0)
+	var style_popup := StyleBoxTexture.new()
+	style_popup.texture = TEX_POPUP_SETTINGS
+	panel.add_theme_stylebox_override("panel", style_popup)
 	center.add_child(panel)
+
+	var font_hud := _buat_font_hud()
+
+	var judul := Label.new()
+	judul.anchor_right = 1.0
+	judul.offset_left = 95.0
+	judul.offset_top = 72.0
+	judul.offset_right = -95.0
+	judul.offset_bottom = 132.0
+	judul.text = "PENGATURAN"
+	judul.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	judul.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	judul.add_theme_font_override("font", font_hud)
+	judul.add_theme_font_size_override("font_size", 28)
+	judul.add_theme_color_override("font_color", Color.WHITE)
+	judul.add_theme_color_override("font_outline_color", Color(0.24, 0.14, 0.07))
+	judul.add_theme_constant_override("outline_size", 5)
+	panel.add_child(judul)
 
 	var vbox := VBoxContainer.new()
 	vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
-	vbox.offset_left = 28.0
-	vbox.offset_top = 24.0
-	vbox.offset_right = -28.0
-	vbox.offset_bottom = -24.0
+	vbox.offset_left = 92.0
+	vbox.offset_top = 185.0
+	vbox.offset_right = -92.0
+	vbox.offset_bottom = -95.0
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	vbox.add_theme_constant_override("separation", 16)
+	vbox.add_theme_constant_override("separation", 18)
 	panel.add_child(vbox)
 
-	var judul := Label.new()
-	judul.text = "JEDA"
-	judul.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	judul.add_theme_font_size_override("font_size", 36)
-	vbox.add_child(judul)
-
-	var btn_lanjut := Button.new()
-	btn_lanjut.text = "Lanjutkan"
-	btn_lanjut.custom_minimum_size = Vector2(220.0, 48.0)
+	var btn_lanjut := _buat_tombol_popup("Lanjutkan", font_hud)
 	btn_lanjut.pressed.connect(_toggle_pause)
 	vbox.add_child(btn_lanjut)
 
-	var btn_restart := Button.new()
-	btn_restart.text = "Restart"
-	btn_restart.custom_minimum_size = Vector2(220.0, 48.0)
+	var btn_restart := _buat_tombol_popup("Restart", font_hud)
 	btn_restart.pressed.connect(func() -> void:
 		get_tree().paused = false
 		get_tree().change_scene_to_file("res://map_desa.tscn")
 	)
 	vbox.add_child(btn_restart)
 
-	var btn_menu := Button.new()
-	btn_menu.text = "Menu Utama"
-	btn_menu.custom_minimum_size = Vector2(220.0, 48.0)
+	var btn_menu := _buat_tombol_popup("Menu Utama", font_hud)
 	btn_menu.pressed.connect(func() -> void:
 		get_tree().paused = false
 		get_tree().change_scene_to_file("res://tscn/MainMenu.tscn")
 	)
 	vbox.add_child(btn_menu)
+
+func _buat_tombol_popup(teks: String, font_hud: Font) -> Button:
+	var btn := Button.new()
+	btn.text = teks
+	btn.custom_minimum_size = Vector2(240.0, 58.0)
+	btn.add_theme_font_override("font", font_hud)
+	btn.add_theme_font_size_override("font_size", 20)
+	btn.add_theme_color_override("font_color", Color.WHITE)
+	btn.add_theme_color_override("font_hover_color", Color.WHITE)
+	btn.add_theme_color_override("font_pressed_color", Color(0.95, 0.9, 0.8))
+	btn.add_theme_color_override("font_outline_color", Color(0.24, 0.14, 0.07))
+	btn.add_theme_constant_override("outline_size", 4)
+
+	var style_normal := StyleBoxTexture.new()
+	style_normal.texture = TEX_TOMBOL_POPUP
+	btn.add_theme_stylebox_override("normal", style_normal)
+
+	var style_hover := StyleBoxTexture.new()
+	style_hover.texture = TEX_TOMBOL_POPUP
+	style_hover.modulate_color = Color(1.08, 1.05, 0.98, 1.0)
+	btn.add_theme_stylebox_override("hover", style_hover)
+
+	var style_pressed := StyleBoxTexture.new()
+	style_pressed.texture = TEX_TOMBOL_POPUP
+	style_pressed.modulate_color = Color(0.88, 0.84, 0.8, 1.0)
+	btn.add_theme_stylebox_override("pressed", style_pressed)
+
+	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	return btn
 
 func _toggle_pause() -> void:
 	if _permainan_selesai or _pause_overlay == null:

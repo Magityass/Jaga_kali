@@ -37,10 +37,6 @@ func _on_volume_slider_value_changed(value: float) -> void:
 	AudioServer.set_bus_mute(bus_idx, value <= 0.001)
 	if value > 0.001:
 		AudioServer.set_bus_volume_db(bus_idx, linear_to_db(value))
-	var btn_opt := get_node_or_null("BtnOption") as TextureButton
-	if btn_opt != null:
-		var path_ikon: String = "res://assets/env/HUD/icon_volume_off.png" if value <= 0.001 else "res://assets/env/HUD/icon_volume_on.png"
-		btn_opt.texture_normal = load(path_ikon)
 
 func _on_btn_keluar_pressed() -> void:
 	get_tree().quit()
