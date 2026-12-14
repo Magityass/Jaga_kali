@@ -13,10 +13,10 @@ enum MoveState { IDLE, TAP_STEP, WALK_HOLD }
 @export var front_idle_anim: String = "idle depan"
 @export var front_idle_frame: int = 0
 @export var idle_fps: float = 5.0
-@export var batas_air_atas: float = 320.0
-@export var batas_air_bawah: float = 620.0
-@export_range(0.0, 0.8, 0.02) var rasio_potong_air: float = 0.28
-@export var offset_terendam_y: float = 55.0
+@export var batas_air_atas: float = 310.0
+@export var batas_air_bawah: float = 745.0
+@export_range(0.0, 0.8, 0.02) var rasio_potong_air: float = 0.42
+@export var offset_terendam_y: float = 65.0
 
 @onready var anim: AnimatedSprite2D = $"animasi"
 
@@ -34,23 +34,20 @@ var _taruh_tween: Tween
 var _shader_clip_material: ShaderMaterial
 var _anim_pos_normal: Vector2 = Vector2.ZERO
 var _clip_saat_ini: float = 0.0
+var _was_in_water: bool = false
+var _ripple_timer: float = 0.0
 
 const CLIP_SHADER_CODE: String = """
 shader_type canvas_item;
 
 uniform float clip_ratio : hint_range(0.0, 1.0) = 0.0;
-uniform float frame_height = 512.0;
-
-varying float v_local_y;
-
-void vertex() {
-	v_local_y = VERTEX.y;
-}
+uniform float uv_top = 0.0;
+uniform float uv_bottom = 1.0;
 
 void fragment() {
 	if (clip_ratio > 0.001) {
-		float cutoff_y = mix(frame_height * 0.5, -frame_height * 0.5, clip_ratio);
-		if (v_local_y > cutoff_y) {
+		float local_v = (UV.y - uv_top) / max(0.0001, uv_bottom - uv_top);
+		if (local_v > (1.0 - clip_ratio)) {
 			discard;
 		}
 	}
@@ -75,21 +72,30 @@ func _setup_clip_shader() -> void:
 	_shader_clip_material = ShaderMaterial.new()
 	_shader_clip_material.shader = shader
 	_shader_clip_material.set_shader_parameter("clip_ratio", 0.0)
-	_shader_clip_material.set_shader_parameter("frame_height", _get_current_frame_height())
+	_perbarui_uv_frame()
 	anim.material = _shader_clip_material
 
-func _get_current_frame_height() -> float:
+func _perbarui_uv_frame() -> void:
+	if _shader_clip_material == null:
+		return
+	var uv_top: float = 0.0
+	var uv_bottom: float = 1.0
 	if anim != null and anim.sprite_frames != null and anim.sprite_frames.has_animation(anim.animation):
 		var tex := anim.sprite_frames.get_frame_texture(anim.animation, anim.frame)
-		if tex != null:
-			return max(1.0, tex.get_size().y)
-	return 512.0
+		if tex is AtlasTexture:
+			var atlas := tex as AtlasTexture
+			if atlas.atlas != null:
+				var sheet_h: float = max(1.0, atlas.atlas.get_size().y)
+				uv_top = atlas.region.position.y / sheet_h
+				uv_bottom = (atlas.region.position.y + atlas.region.size.y) / sheet_h
+	_shader_clip_material.set_shader_parameter("uv_top", uv_top)
+	_shader_clip_material.set_shader_parameter("uv_bottom", uv_bottom)
 
 func _set_clip_ratio(rasio: float) -> void:
 	_clip_saat_ini = clamp(rasio, 0.0, 1.0)
 	if _shader_clip_material == null:
 		return
-	_shader_clip_material.set_shader_parameter("frame_height", _get_current_frame_height())
+	_perbarui_uv_frame()
 	_shader_clip_material.set_shader_parameter("clip_ratio", _clip_saat_ini)
 
 func _di_dalam_air() -> bool:
@@ -103,6 +109,43 @@ func _perbarui_status_air(delta: float) -> void:
 	_set_clip_ratio(lerp(_clip_saat_ini, target_clip, kecepatan_transisi))
 	if anim != null:
 		anim.position.y = lerp(anim.position.y, target_y, kecepatan_transisi)
+
+	if di_air and not _was_in_water:
+		_spawn_riak_air(true)
+	_was_in_water = di_air
+
+	if di_air:
+		_ripple_timer -= delta
+		if _ripple_timer <= 0.0 and (velocity.length() > 15.0 or _sedang_terjun):
+			_spawn_riak_air(false)
+			_ripple_timer = 0.24
+
+func _spawn_riak_air(besar: bool = false) -> void:
+	var parent_node := get_parent()
+	if parent_node == null:
+		return
+	var riak := Line2D.new()
+	var titik := PackedVector2Array()
+	var rx: float = 42.0 if besar else 30.0
+	var ry: float = 13.0 if besar else 9.0
+	for i in range(25):
+		var sudut: float = (float(i) / 24.0) * TAU
+		titik.append(Vector2(cos(sudut) * rx, sin(sudut) * ry))
+	riak.points = titik
+	riak.width = 3.0 if besar else 2.2
+	riak.default_color = Color(0.85, 0.96, 1.0, 0.75)
+	riak.z_index = z_index - 1
+	riak.global_position = global_position + Vector2(0.0, -8.0)
+	parent_node.add_child(riak)
+
+	var tw := riak.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(riak, "scale", Vector2(1.7, 1.7) if besar else Vector2(1.45, 1.45), 0.45)
+	tw.tween_property(riak, "modulate:a", 0.0, 0.45)
+	tw.finished.connect(func() -> void:
+		if is_instance_valid(riak):
+			riak.queue_free()
+	, CONNECT_ONE_SHOT)
 
 func _setup_anim_defaults() -> void:
 	if anim == null or anim.sprite_frames == null:
@@ -265,6 +308,8 @@ const MAX_KANTONG: int = 5
 
 var jumlah_sampah_terkumpul: int = 0
 var total_sampah_disortir: int = 0
+var combo_sortir: int = 0
+var total_skor: int = 0
 var antrian_sampah: Array[Dictionary] = []
 var inventaris_sampah: Dictionary = {
 	"organik": 0,
@@ -305,15 +350,18 @@ func ambil_sampah(kategori: String, posisi_sampah: Vector2 = Vector2.INF, tekstu
 	jumlah_sampah_terkumpul = antrian_sampah.size()
 	print("Erin mengambil sampah ", kategori, " | Kantong: ", jumlah_sampah_terkumpul, "/", MAX_KANTONG)
 
-	var target_pos: Vector2 = posisi_sampah if posisi_sampah != Vector2.INF else get_global_mouse_position()
-	var arah := target_pos - global_position
+	var target_sampah: Vector2 = posisi_sampah if posisi_sampah != Vector2.INF else get_global_mouse_position()
+	var arah := target_sampah - global_position
 	if anim != null and abs(arah.x) > 4.0:
 		anim.flip_h = arah.x < 0.0
 		_last_facing = Vector2(sign(arah.x), 0.0)
 
-	# Jika Erin sudah berada tepat di dekat sampah (misal berjalan ke sungai), ambil langsung tanpa menarik balik ke darat
-	if arah.length() <= 70.0 and not _sedang_terjun:
+	# Jika Erin sudah berada di dekat sampah atau sedang berjalan di dalam air, ambil langsung tanpa ditarik balik ke darat
+	if (arah.length() <= 115.0 or (_di_dalam_air() and arah.length() <= 180.0)) and not _sedang_terjun:
 		return
+
+	var target_pos: Vector2 = target_sampah + Vector2(0.0, 55.0)
+	target_pos.y = clampf(target_pos.y, batas_air_atas + 20.0, batas_air_bawah)
 
 	if not _sedang_terjun:
 		_posisi_asal_terjun = global_position
@@ -396,8 +444,12 @@ func buang_sampah(kategori_bin: String) -> int:
 		inventaris_sampah[kategori_aktif] = max(0, inventaris_sampah.get(kategori_aktif, 0) - 1)
 		jumlah_sampah_terkumpul = antrian_sampah.size()
 		total_sampah_disortir += 1
-		print("Benar! Erin membuang sampah ", kategori_aktif, " ke tong ", kategori_bin, " | Disortir: ", total_sampah_disortir, " | Sisa di kantong: ", jumlah_sampah_terkumpul)
-		return 1
+		combo_sortir += 1
+		var poin: int = 10 + mini(combo_sortir - 1, 4) * 5
+		total_skor += poin
+		print("Benar! +", poin, " poin (Combo x", combo_sortir, ") | Total Skor: ", total_skor)
+		return poin
 	else:
-		print("Salah tong! Sampah aktif adalah ", kategori_aktif, ", bukan ", kategori_bin)
+		combo_sortir = 0
+		print("Salah tong! Combo reset. Sampah aktif adalah ", kategori_aktif, ", bukan ", kategori_bin)
 		return -1

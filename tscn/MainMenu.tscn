@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dj1r82yqftcdu" path="res://assets/env/gambar/button carabermain.png" id="4_nfaoi"]
 [ext_resource type="Texture2D" uid="uid://dgr1i5r1txm2w" path="res://assets/env/gambar/button Keluar.png" id="5_lf5xi"]
 [ext_resource type="Texture2D" path="res://assets/env/HUD/icon_volume_on.png" id="6_volon"]
+[ext_resource type="Texture2D" path="res://assets/env/HUD/Panduan Bermain Pilah Sampah Sungai.png" id="7_panduan"]
 
 [node name="MainMenu" type="Control" unique_id=170464794]
 layout_mode = 3
@@ -186,9 +187,52 @@ size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 26
 text = "TUTUP"
 
+[node name="PopupCaraBermain" type="ColorRect" parent="." unique_id=1928374650]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="MarginContainer" type="MarginContainer" parent="PopupCaraBermain" unique_id=1928374651]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 48
+
+[node name="TexturePanduan" type="TextureRect" parent="PopupCaraBermain/MarginContainer" unique_id=1928374652]
+layout_mode = 2
+texture = ExtResource("7_panduan")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnTutupCaraBermain" type="Button" parent="PopupCaraBermain" unique_id=1928374653]
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -212.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = 80.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 26
+text = "TUTUP"
+
 [connection signal="pressed" from="MarginContainer/VBoxContainer/BtnMulai" to="." method="_on_btn_mulai_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/BtnCaraBermain" to="." method="_on_btn_cara_bermain_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/BtnKeluar" to="." method="_on_btn_keluar_pressed"]
 [connection signal="pressed" from="BtnOption" to="." method="_on_btn_option_pressed"]
 [connection signal="value_changed" from="PopupOption/PanelOption/MarginContainer/VBoxContainer/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
 [connection signal="pressed" from="PopupOption/PanelOption/MarginContainer/VBoxContainer/BtnTutupOption" to="." method="_on_btn_tutup_option_pressed"]
+[connection signal="pressed" from="PopupCaraBermain/BtnTutupCaraBermain" to="." method="_on_btn_tutup_cara_bermain_pressed"]

@@ -35,12 +35,19 @@ var _label_judul_kantong: Label = null
 var _slot_ikon: Array[TextureRect] = []
 var _slot_panel: Array[Panel] = []
 var _peringatan_tween: Tween
+var _pause_overlay: ColorRect = null
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	ScoreManager.muat_high_score()
 	_siapkan_lapisan_latar()
 	_siapkan_preview_kantong()
+	_siapkan_pause_menu()
 	_update_visual_desa(true)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		_toggle_pause()
 
 func _process(_delta: float) -> void:
 	_update_ui_labels()
@@ -130,12 +137,20 @@ func _update_visual_desa(instan: bool = false) -> void:
 
 func _update_ui_labels() -> void:
 	var jumlah_sampah_disortir: int = 0
+	var skor_saat_ini: int = 0
+	var combo_saat_ini: int = 0
 	var jumlah_dibawa: int = 0
 	var kategori_aktif: String = ""
 	var player := get_tree().get_first_node_in_group("player")
 	if player != null:
 		if "total_sampah_disortir" in player:
 			jumlah_sampah_disortir = int(player.total_sampah_disortir)
+		if "total_skor" in player:
+			skor_saat_ini = int(player.total_skor)
+		else:
+			skor_saat_ini = jumlah_sampah_disortir * POIN_PER_SAMPAH
+		if "combo_sortir" in player:
+			combo_saat_ini = int(player.combo_sortir)
 		if "jumlah_sampah_terkumpul" in player:
 			jumlah_dibawa = int(player.jumlah_sampah_terkumpul)
 		if player.has_method("ambil_kategori_aktif"):
@@ -143,8 +158,15 @@ func _update_ui_labels() -> void:
 
 	if label_terlewat != null:
 		label_terlewat.text = "Sampah Terlewat: %d / 7" % total_sampah_lewat
+		if total_sampah_lewat >= 5:
+			label_terlewat.add_theme_color_override("font_color", Color(1.0, 0.35, 0.35))
+		elif total_sampah_lewat >= 3:
+			label_terlewat.add_theme_color_override("font_color", Color(1.0, 0.78, 0.25))
+		else:
+			label_terlewat.add_theme_color_override("font_color", Color.WHITE)
 	if label_diambil != null:
-		label_diambil.text = "Skor: %d (%d sortir)" % [jumlah_sampah_disortir * POIN_PER_SAMPAH, jumlah_sampah_disortir]
+		var teks_combo: String = " | Combo x%d" % combo_saat_ini if combo_saat_ini >= 2 else ""
+		label_diambil.text = "Skor: %d (%d sortir)%s" % [skor_saat_ini, jumlah_sampah_disortir, teks_combo]
 	if label_high_score != null:
 		label_high_score.text = "High Score: %d" % ScoreManager.muat_high_score()
 	if label_bawaan != null:
@@ -276,12 +298,13 @@ func _cek_akhir_permainan() -> void:
 	if timer_sampah != null:
 		timer_sampah.stop()
 
-	var jumlah_sortir: int = 0
+	var skor_akhir: int = 0
 	var player := get_tree().get_first_node_in_group("player")
-	if player != null and "total_sampah_disortir" in player:
-		jumlah_sortir = int(player.total_sampah_disortir)
-
-	var skor_akhir: int = jumlah_sortir * POIN_PER_SAMPAH
+	if player != null:
+		if "total_skor" in player:
+			skor_akhir = int(player.total_skor)
+		elif "total_sampah_disortir" in player:
+			skor_akhir = int(player.total_sampah_disortir) * POIN_PER_SAMPAH
 	var hs: int = ScoreManager.muat_high_score()
 	ScoreManager.last_score = skor_akhir
 	var berhasil: bool = skor_akhir > hs
@@ -371,8 +394,95 @@ func _on_timer_sampah_timeout() -> void:
 	var sampah := scene_sampah.instantiate()
 	sampah.position = jalur_node.position
 
-	var kecepatan_arus: float = 75.0 + (float(indeks_jalur) * 15.0)
+	var jumlah_sortir: int = 0
+	var player := get_tree().get_first_node_in_group("player")
+	if player != null and "total_sampah_disortir" in player:
+		jumlah_sortir = int(player.total_sampah_disortir)
+
+	var timer_sampah := get_node_or_null("TimerSampah") as Timer
+	if timer_sampah != null:
+		timer_sampah.wait_time = maxf(1.25, 2.2 - float(jumlah_sortir) * 0.04)
+
+	var kecepatan_arus: float = 75.0 + (float(indeks_jalur) * 15.0) + minf(float(jumlah_sortir) * 2.0, 45.0)
 
 	wadah_sungai.add_child(sampah)
 	if sampah.has_method("siapkan_sampah"):
 		sampah.siapkan_sampah(kecepatan_arus, indeks_jalur)
+
+func _siapkan_pause_menu() -> void:
+	if canvas_layer == null:
+		return
+
+	var btn_pause := Button.new()
+	btn_pause.text = "Pause (ESC)"
+	btn_pause.anchor_left = 0.5
+	btn_pause.anchor_right = 0.5
+	btn_pause.offset_left = -75.0
+	btn_pause.offset_top = 20.0
+	btn_pause.offset_right = 75.0
+	btn_pause.offset_bottom = 58.0
+	btn_pause.process_mode = Node.PROCESS_MODE_ALWAYS
+	btn_pause.pressed.connect(_toggle_pause)
+	canvas_layer.add_child(btn_pause)
+
+	_pause_overlay = ColorRect.new()
+	_pause_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_pause_overlay.color = Color(0.0, 0.0, 0.0, 0.65)
+	_pause_overlay.visible = false
+	_pause_overlay.process_mode = Node.PROCESS_MODE_ALWAYS
+	canvas_layer.add_child(_pause_overlay)
+
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_pause_overlay.add_child(center)
+
+	var panel := Panel.new()
+	panel.custom_minimum_size = Vector2(420.0, 320.0)
+	center.add_child(panel)
+
+	var vbox := VBoxContainer.new()
+	vbox.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vbox.offset_left = 28.0
+	vbox.offset_top = 24.0
+	vbox.offset_right = -28.0
+	vbox.offset_bottom = -24.0
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	vbox.add_theme_constant_override("separation", 16)
+	panel.add_child(vbox)
+
+	var judul := Label.new()
+	judul.text = "JEDA"
+	judul.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	judul.add_theme_font_size_override("font_size", 36)
+	vbox.add_child(judul)
+
+	var btn_lanjut := Button.new()
+	btn_lanjut.text = "Lanjutkan"
+	btn_lanjut.custom_minimum_size = Vector2(220.0, 48.0)
+	btn_lanjut.pressed.connect(_toggle_pause)
+	vbox.add_child(btn_lanjut)
+
+	var btn_restart := Button.new()
+	btn_restart.text = "Restart"
+	btn_restart.custom_minimum_size = Vector2(220.0, 48.0)
+	btn_restart.pressed.connect(func() -> void:
+		get_tree().paused = false
+		get_tree().change_scene_to_file("res://map_desa.tscn")
+	)
+	vbox.add_child(btn_restart)
+
+	var btn_menu := Button.new()
+	btn_menu.text = "Menu Utama"
+	btn_menu.custom_minimum_size = Vector2(220.0, 48.0)
+	btn_menu.pressed.connect(func() -> void:
+		get_tree().paused = false
+		get_tree().change_scene_to_file("res://tscn/MainMenu.tscn")
+	)
+	vbox.add_child(btn_menu)
+
+func _toggle_pause() -> void:
+	if _permainan_selesai or _pause_overlay == null:
+		return
+	var jadi_pause: bool = not get_tree().paused
+	get_tree().paused = jadi_pause
+	_pause_overlay.visible = jadi_pause

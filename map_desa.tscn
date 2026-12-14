@@ -25,7 +25,7 @@ size = Vector2(2431, 91)
 y_sort_enabled = true
 script = ExtResource("1_tqld7")
 scene_sampah = ExtResource("2_refti")
-metadata/_edit_horizontal_guides_ = [591.0]
+metadata/_edit_horizontal_guides_ = [745.0]
 
 [node name="JalurAtas" type="Marker2D" parent="." unique_id=1009463656]
 position = Vector2(2050, 376)

@@ -278,7 +278,11 @@ func terima_sampah_dari_player(player: Node, dari_klik: bool = false) -> void:
 		_cooldown_drop = 0.30
 		_sudah_peringatan_salah = false
 		_animasikan_sampah_masuk(player, tex_aktif)
-		_tampilkan_feedback("+1 Benar!", Color(0.45, 1.0, 0.45))
+		_spawn_percikan_berhasil()
+		var combo: int = int(player.combo_sortir) if "combo_sortir" in player else 1
+		var teks_poin: String = "+%d!" % hasil if combo < 2 else "+%d (Combo x%d!)" % [hasil, combo]
+		var warna_poin: Color = Color(0.45, 1.0, 0.45) if combo < 2 else Color(1.0, 0.9, 0.25)
+		_tampilkan_feedback(teks_poin, warna_poin)
 		if _visual != null:
 			if _bounce_tween != null and _bounce_tween.is_valid():
 				_bounce_tween.kill()
@@ -314,6 +318,33 @@ func terima_sampah_dari_player(player: Node, dari_klik: bool = false) -> void:
 	else:
 		if dari_klik:
 			_tampilkan_feedback("Kosong!", Color(0.9, 0.9, 0.6))
+
+func _spawn_percikan_berhasil() -> void:
+	var warna_dasar: Color = _ambil_warna_kategori()
+	var pos_mulut: Vector2 = global_position + Vector2(0.0, -tinggi_target_px * 0.72)
+	for i in range(7):
+		var partikel := ColorRect.new()
+		partikel.size = Vector2(10.0, 10.0)
+		partikel.pivot_offset = Vector2(5.0, 5.0)
+		partikel.color = warna_dasar.lerp(Color(1.0, 0.95, 0.4), float(i % 3) * 0.35)
+		partikel.z_index = 25
+		partikel.global_position = pos_mulut - Vector2(5.0, 5.0)
+		get_tree().current_scene.add_child(partikel)
+
+		var sudut: float = -PI * 0.15 - (float(i) / 6.0) * (PI * 0.7) + randf_range(-0.15, 0.15)
+		var jarak: float = randf_range(45.0, 85.0)
+		var target_p: Vector2 = partikel.global_position + Vector2(cos(sudut), sin(sudut)) * jarak
+		var tw := partikel.create_tween()
+		tw.set_parallel(true)
+		tw.set_trans(Tween.TRANS_QUAD)
+		tw.set_ease(Tween.EASE_OUT)
+		tw.tween_property(partikel, "global_position", target_p, 0.38)
+		tw.tween_property(partikel, "scale", Vector2.ZERO, 0.38)
+		tw.tween_property(partikel, "modulate:a", 0.0, 0.38)
+		tw.finished.connect(func() -> void:
+			if is_instance_valid(partikel):
+				partikel.queue_free()
+		, CONNECT_ONE_SHOT)
 
 func _exit_tree() -> void:
 	if kursor_di_atas:

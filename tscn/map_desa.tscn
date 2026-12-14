@@ -66,7 +66,7 @@ texture = ExtResource("10_k50")
 modulate = Color(1, 1, 1, 0)
 z_index = -10
 texture_filter = 2
-position = Vector2(918, 566)
+position = Vector2(934, 512)
 scale = Vector2(1.4493407, 1.433404)
 texture = ExtResource("11_k100")
 
@@ -100,7 +100,7 @@ scale = Vector2(1, 0.99999994)
 
 [node name="erin" parent="." unique_id=834198902 instance=ExtResource("2_yku67")]
 z_index = 10
-position = Vector2(1397, 1081)
+position = Vector2(1309, 871)
 
 [node name="awan 1" parent="." unique_id=284772834 instance=ExtResource("4_n8or5")]
 z_index = 2

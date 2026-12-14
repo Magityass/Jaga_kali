@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var daftar_sampah: Array[Texture2D] = []
-@export var ukuran_target_px: float = 82.0
+@export var ukuran_target_px: float = 56.0
 @export_range(0.1, 1.0, 0.05) var rasio_terlihat: float = 0.7 # 0.7 = 70% atas terlihat, 30% bawah tenggelam
 
 @onready var sprite: Sprite2D = $Sprite2D
