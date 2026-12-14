@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://script/hasil_game.gd" id="1_hasil"]
+[ext_resource type="Texture2D" path="res://assets/scene/scene berhasil.png" id="2_img"]
+
+[node name="SceneBerhasil" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hasil")
+adalah_berhasil = true
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.14, 0.09, 0.92)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CenterContainer"]
+custom_minimum_size = Vector2(1150, 960)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = 24.0
+offset_right = -36.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="GambarHasil" type="TextureRect" parent="CenterContainer/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(960, 560)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_img")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelJudul" type="Label" parent="CenterContainer/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "BERHASIL!"
+horizontal_alignment = 1
+
+[node name="LabelPesan" type="Label" parent="CenterContainer/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Hebat! Skormu melampaui High Score!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LabelSkor" type="Label" parent="CenterContainer/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Skor Akhir: 0"
+horizontal_alignment = 1
+
+[node name="LabelHighScore" type="Label" parent="CenterContainer/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "High Score: 100"
+horizontal_alignment = 1
+
+[node name="HBoxButtons" type="HBoxContainer" parent="CenterContainer/Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="TombolRestart" type="Button" parent="CenterContainer/Panel/VBoxContainer/HBoxButtons"]
+custom_minimum_size = Vector2(280, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Restart"
+
+[node name="TombolReset" type="Button" parent="CenterContainer/Panel/VBoxContainer/HBoxButtons"]
+custom_minimum_size = Vector2(340, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Reset High Score"

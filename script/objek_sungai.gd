@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var daftar_sampah: Array[Texture2D] = []
-@export var ukuran_target_px: float = 48.0
+@export var ukuran_target_px: float = 82.0
 @export_range(0.1, 1.0, 0.05) var rasio_terlihat: float = 0.7 # 0.7 = 70% atas terlihat, 30% bawah tenggelam
 
 @onready var sprite: Sprite2D = $Sprite2D
@@ -9,6 +9,8 @@ extends Area2D
 var kecepatan: float = 80.0
 var jenis_sampah: String = "" # organik / anorganik / residu
 var sedang_diambil: bool = false
+var sedang_menumpuk: bool = false
+var _indeks_jalur: int = 1
 var target_player: Node2D = null
 var skala_normal: Vector2 = Vector2.ONE
 var kursor_di_atas: bool = false
@@ -74,6 +76,7 @@ func _notifikasi_sampah_lewat() -> void:
 
 func siapkan_sampah(kec_baru: float, indeks_jalur: int) -> void:
 	kecepatan = kec_baru
+	_indeks_jalur = indeks_jalur
 	z_index = indeks_jalur + 1
 	_y_awal = position.y
 
@@ -180,6 +183,11 @@ func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> vo
 func _mulai_diambil(player: Node2D) -> void:
 	if sedang_diambil:
 		return
+	if player != null and player.has_method("kantong_penuh") and player.kantong_penuh():
+		var scene_sekarang := get_tree().current_scene
+		if scene_sekarang != null and scene_sekarang.has_method("tampilkan_peringatan_kantong"):
+			scene_sekarang.tampilkan_peringatan_kantong()
+		return
 	sedang_diambil = true
 	kecepatan = 0.0
 	sudah_lewat_batas = false
@@ -196,7 +204,10 @@ func _mulai_diambil(player: Node2D) -> void:
 
 	target_player = player
 	if target_player != null and target_player.has_method("ambil_sampah"):
-		if target_player.get_method_argument_count("ambil_sampah") >= 2:
+		var tex_sampah: Texture2D = sprite.texture if sprite != null else null
+		if target_player.get_method_argument_count("ambil_sampah") >= 3:
+			target_player.ambil_sampah(jenis_sampah, global_position, tex_sampah)
+		elif target_player.get_method_argument_count("ambil_sampah") >= 2:
 			target_player.ambil_sampah(jenis_sampah, global_position)
 		else:
 			target_player.ambil_sampah(jenis_sampah)

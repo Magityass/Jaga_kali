@@ -22,6 +22,7 @@ size = Vector2(144, 826)
 size = Vector2(2431, 91)
 
 [node name="map desa" type="Node2D" unique_id=1188337]
+y_sort_enabled = true
 script = ExtResource("1_tqld7")
 scene_sampah = ExtResource("2_refti")
 metadata/_edit_horizontal_guides_ = [591.0]
@@ -47,6 +48,7 @@ autostart = true
 daftar_sampah = Array[Texture2D]([])
 
 [node name="DesaBersih" type="Sprite2D" parent="." unique_id=1951702906]
+z_index = -10
 texture_filter = 2
 position = Vector2(918, 566)
 scale = Vector2(1.4493407, 1.433404)
@@ -54,6 +56,7 @@ texture = ExtResource("1_n8or5")
 
 [node name="DesaKotor50" type="Sprite2D" parent="." unique_id=1951702907]
 modulate = Color(1, 1, 1, 0)
+z_index = -10
 texture_filter = 2
 position = Vector2(918, 566)
 scale = Vector2(1.4493407, 1.433404)
@@ -61,6 +64,7 @@ texture = ExtResource("10_k50")
 
 [node name="DesaKotor100" type="Sprite2D" parent="." unique_id=1951702908]
 modulate = Color(1, 1, 1, 0)
+z_index = -10
 texture_filter = 2
 position = Vector2(918, 566)
 scale = Vector2(1.4493407, 1.433404)
@@ -77,7 +81,7 @@ collision_layer = 2
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BatasSampah" unique_id=987654322]
-position = Vector2(-244, 54)
+position = Vector2(-318, 52)
 shape = SubResource("RectangleShape2D_vlimit")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1025264160]
@@ -96,26 +100,31 @@ scale = Vector2(1, 0.99999994)
 
 [node name="erin" parent="." unique_id=834198902 instance=ExtResource("2_yku67")]
 z_index = 10
-position = Vector2(945, 976)
+position = Vector2(1397, 1081)
 
 [node name="awan 1" parent="." unique_id=284772834 instance=ExtResource("4_n8or5")]
-position = Vector2(-581.00006, -11.9999695)
+z_index = 2
+position = Vector2(220, 45)
 scale = Vector2(1.0340532, 1.0340532)
 
 [node name="awan 2" parent="." unique_id=1864146123 instance=ExtResource("4_n8or5")]
-position = Vector2(-838.00006, 26.000004)
+z_index = 2
+position = Vector2(580, 65)
 scale = Vector2(1.0340532, 1.0340532)
 
 [node name="awan 3" parent="." unique_id=468542898 instance=ExtResource("4_n8or5")]
-position = Vector2(-283, 52.000008)
+z_index = 2
+position = Vector2(960, 40)
 scale = Vector2(1.0340532, 1.0340532)
 
 [node name="awan 4" parent="." unique_id=680835650 instance=ExtResource("4_n8or5")]
-position = Vector2(-947, 84.00001)
+z_index = 2
+position = Vector2(1340, 70)
 scale = Vector2(1.0340532, 1.0340532)
 
 [node name="awan 5" parent="." unique_id=80209059 instance=ExtResource("4_n8or5")]
-position = Vector2(-1141.0001, -59)
+z_index = 2
+position = Vector2(1700, 35)
 scale = Vector2(1.0340532, 1.0340532)
 
 [node name="camar1_usil" parent="." unique_id=137688868 instance=ExtResource("3_yku67")]
@@ -156,14 +165,17 @@ shape = SubResource("RectangleShape2D_8r446")
 anchor_mode = 0
 
 [node name="tongsampah" parent="." unique_id=970251708 instance=ExtResource("8_1rvoa")]
-position = Vector2(-381, 898)
+z_index = 10
+position = Vector2(709, 858)
 
 [node name="tongsampah2" parent="." unique_id=616603317 instance=ExtResource("8_1rvoa")]
-position = Vector2(-776, 952)
+z_index = 10
+position = Vector2(369, 868)
 kategori = "residu"
 
 [node name="tongsampah3" parent="." unique_id=821800988 instance=ExtResource("8_1rvoa")]
-position = Vector2(-587, 1077)
+z_index = 10
+position = Vector2(537, 866)
 kategori = "anorganik"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=405797592]
@@ -171,8 +183,8 @@ kategori = "anorganik"
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1664663636]
 offset_left = 20.0
 offset_top = 20.0
-offset_right = 300.0
-offset_bottom = 100.0
+offset_right = 340.0
+offset_bottom = 160.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel" unique_id=1104154718]
 layout_mode = 1
@@ -185,12 +197,22 @@ alignment = 1
 
 [node name="LabelTerlewat" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=1205454728]
 layout_mode = 2
-text = "Sampah Terlewat: 0"
+text = "Sampah Terlewat: 0 / 7"
 horizontal_alignment = 1
 
 [node name="LabelDiambil" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=536553295]
 layout_mode = 2
-text = "Sampah Diambil: 0"
+text = "Skor: 0"
+horizontal_alignment = 1
+
+[node name="LabelHighScore" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=536553297]
+layout_mode = 2
+text = "High Score: 100"
+horizontal_alignment = 1
+
+[node name="LabelBawaan" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=536553296]
+layout_mode = 2
+text = "Kantong: 0/5"
 horizontal_alignment = 1
 
 [connection signal="timeout" from="TimerSampah" to="." method="_on_timer_sampah_timeout"]

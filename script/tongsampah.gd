@@ -1,15 +1,28 @@
 extends Area2D
 
 @export_enum("organik", "anorganik", "residu") var kategori: String = "organik"
-@export var tinggi_target_px: float = 96.0
+@export var tinggi_target_px: float = 175.0
 
 var _visual: Node2D = null
 var _skala_normal: Vector2 = Vector2.ONE
+var _posisi_visual_normal: Vector2 = Vector2.ZERO
 var kursor_di_atas: bool = false
 var _bounce_tween: Tween
+var _label_feedback: Label = null
+var _feedback_tween: Tween
+
+var _zona_sortir: Area2D = null
+var _lingkaran_isi: Polygon2D = null
+var _lingkaran_garis: Line2D = null
+var _player_di_zona: Node2D = null
+var _waktu_diam: float = 0.0
+var _cooldown_drop: float = 0.0
+var _sudah_peringatan_salah: bool = false
 
 func _ready() -> void:
 	_visual = _ambil_node_visual()
+	_siapkan_label()
+	_siapkan_zona_sortir()
 	update_tampilan_tong()
 
 func _ambil_node_visual() -> Node2D:
@@ -40,6 +53,7 @@ func update_tampilan_tong() -> void:
 		(_visual as Sprite2D).texture = load(path_tekstur)
 
 	_sesuaikan_ukuran_tong()
+	_perbarui_warna_zona(false)
 
 func _ambil_ukuran_tekstur_asli() -> Vector2:
 	if _visual is Sprite2D:
@@ -67,6 +81,7 @@ func _sesuaikan_ukuran_tong() -> void:
 	_visual.scale = _skala_normal
 
 	var posisi_tengah := Vector2(0.0, -tinggi_target_px * 0.5)
+	_posisi_visual_normal = posisi_tengah
 	_visual.position = posisi_tengah
 
 	var col := get_node_or_null("CollisionShape2D") as CollisionShape2D
@@ -90,21 +105,215 @@ func _on_mouse_exited() -> void:
 		_visual.modulate = Color.WHITE
 	Input.set_default_cursor_shape(Input.CURSOR_ARROW)
 
+func _siapkan_label() -> void:
+	_label_feedback = Label.new()
+	_label_feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label_feedback.position = Vector2(-120.0, -tinggi_target_px - 42.0)
+	_label_feedback.size = Vector2(240.0, 36.0)
+	_label_feedback.add_theme_font_size_override("font_size", 24)
+	_label_feedback.add_theme_color_override("font_outline_color", Color.BLACK)
+	_label_feedback.add_theme_constant_override("outline_size", 5)
+	_label_feedback.visible = false
+	add_child(_label_feedback)
+
+func _tampilkan_feedback(teks: String, warna: Color) -> void:
+	if _label_feedback == null:
+		return
+	if _feedback_tween != null and _feedback_tween.is_valid():
+		_feedback_tween.kill()
+	_label_feedback.text = teks
+	_label_feedback.add_theme_color_override("font_color", warna)
+	_label_feedback.position = Vector2(-110.0, -tinggi_target_px - 42.0)
+	_label_feedback.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	_label_feedback.visible = true
+
+	_feedback_tween = create_tween()
+	_feedback_tween.set_parallel(true)
+	_feedback_tween.tween_property(_label_feedback, "position:y", -tinggi_target_px - 72.0, 0.75)
+	_feedback_tween.tween_property(_label_feedback, "modulate:a", 0.0, 0.75)
+	_feedback_tween.finished.connect(func() -> void:
+		if _label_feedback != null:
+			_label_feedback.visible = false
+	, CONNECT_ONE_SHOT)
+
+func _ambil_warna_kategori() -> Color:
+	match kategori:
+		"organik":
+			return Color(0.25, 0.85, 0.35)
+		"anorganik":
+			return Color(0.95, 0.80, 0.20)
+		"residu":
+			return Color(0.95, 0.30, 0.30)
+	return Color.WHITE
+
+func _siapkan_zona_sortir() -> void:
+	_zona_sortir = Area2D.new()
+	_zona_sortir.name = "ZonaSortir"
+	_zona_sortir.position = Vector2(0.0, 35.0)
+	_zona_sortir.z_index = -1
+	_zona_sortir.input_pickable = false
+	add_child(_zona_sortir)
+
+	var col := CollisionShape2D.new()
+	var shape := CircleShape2D.new()
+	shape.radius = 62.0
+	col.shape = shape
+	_zona_sortir.add_child(col)
+
+	var titik := PackedVector2Array()
+	var radius_x: float = 72.0
+	var radius_y: float = 26.0
+	var segmen: int = 32
+	for i in range(segmen):
+		var sudut: float = (float(i) / float(segmen)) * TAU
+		titik.append(Vector2(cos(sudut) * radius_x, sin(sudut) * radius_y))
+
+	_lingkaran_isi = Polygon2D.new()
+	_lingkaran_isi.polygon = titik
+	_zona_sortir.add_child(_lingkaran_isi)
+
+	_lingkaran_garis = Line2D.new()
+	var titik_garis := titik.duplicate()
+	titik_garis.append(titik[0])
+	_lingkaran_garis.points = titik_garis
+	_lingkaran_garis.width = 3.5
+	_zona_sortir.add_child(_lingkaran_garis)
+
+	_zona_sortir.body_entered.connect(_on_zona_body_entered)
+	_zona_sortir.body_exited.connect(_on_zona_body_exited)
+	_perbarui_warna_zona(false)
+
+func _perbarui_warna_zona(aktif: bool) -> void:
+	var dasar: Color = _ambil_warna_kategori()
+	if _lingkaran_isi != null:
+		_lingkaran_isi.color = Color(dasar.r, dasar.g, dasar.b, 0.42 if aktif else 0.22)
+	if _lingkaran_garis != null:
+		_lingkaran_garis.default_color = Color(dasar.r, dasar.g, dasar.b, 0.95 if aktif else 0.65)
+
+func _process(delta: float) -> void:
+	if _cooldown_drop > 0.0:
+		_cooldown_drop -= delta
+
+	if _player_di_zona == null or not is_instance_valid(_player_di_zona):
+		return
+
+	if _player_di_zona.has_method("sedang_terjun") and _player_di_zona.sedang_terjun():
+		return
+	if _player_di_zona.has_method("sedang_menaruh_ke_tong") and _player_di_zona.sedang_menaruh_ke_tong():
+		return
+
+	var sedang_diam: bool = true
+	if _player_di_zona is CharacterBody2D:
+		sedang_diam = (_player_di_zona as CharacterBody2D).velocity.length() < 15.0
+
+	if sedang_diam:
+		_waktu_diam += delta
+		if _waktu_diam >= 0.12 and _cooldown_drop <= 0.0:
+			terima_sampah_dari_player(_player_di_zona, false)
+	else:
+		_waktu_diam = 0.0
+		_sudah_peringatan_salah = false
+
+func _on_zona_body_entered(body: Node2D) -> void:
+	if body == null or not body.is_in_group("player"):
+		return
+	_player_di_zona = body
+	_waktu_diam = 0.0
+	_sudah_peringatan_salah = false
+	_perbarui_warna_zona(true)
+
+func _on_zona_body_exited(body: Node2D) -> void:
+	if body != _player_di_zona:
+		return
+	_player_di_zona = null
+	_waktu_diam = 0.0
+	_sudah_peringatan_salah = false
+	_perbarui_warna_zona(false)
+
 func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		var player := get_tree().get_first_node_in_group("player")
-		if player != null and player.has_method("buang_sampah"):
-			var jumlah_dibuang: int = player.buang_sampah(kategori)
-			if jumlah_dibuang > 0 and _visual != null:
-				if _bounce_tween != null and _bounce_tween.is_valid():
-					_bounce_tween.kill()
-				_bounce_tween = create_tween()
-				_bounce_tween.tween_property(_visual, "scale", _skala_normal * 1.2, 0.1)
-				_bounce_tween.tween_property(_visual, "scale", _skala_normal, 0.1)
+		if player == null:
+			return
+		if player.has_method("taruh_ke_tong"):
+			player.taruh_ke_tong(self)
+		else:
+			terima_sampah_dari_player(player, true)
 
-				var map := get_tree().current_scene
-				if map != null and map.has_method("_update_visual_desa"):
-					map._update_visual_desa()
+func _animasikan_sampah_masuk(player: Node, tex_sampah: Texture2D) -> void:
+	if tex_sampah == null:
+		return
+	var spr := Sprite2D.new()
+	spr.texture = tex_sampah
+	spr.z_index = 20
+	var sisi: float = max(1.0, max(tex_sampah.get_size().x, tex_sampah.get_size().y))
+	var skala_awal: Vector2 = Vector2.ONE * (64.0 / sisi)
+	spr.scale = skala_awal
+	var pos_awal: Vector2 = (player as Node2D).global_position + Vector2(0.0, -48.0) if player is Node2D else global_position
+	var pos_mulut: Vector2 = global_position + Vector2(0.0, -tinggi_target_px * 0.72)
+	spr.global_position = pos_awal
+	get_tree().current_scene.add_child(spr)
+
+	var tw := spr.create_tween()
+	tw.set_parallel(true)
+	tw.set_trans(Tween.TRANS_QUAD)
+	tw.set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(spr, "global_position", pos_mulut, 0.22)
+	tw.tween_property(spr, "scale", skala_awal * 0.25, 0.22)
+	tw.finished.connect(func() -> void:
+		if is_instance_valid(spr):
+			spr.queue_free()
+	, CONNECT_ONE_SHOT)
+
+func terima_sampah_dari_player(player: Node, dari_klik: bool = false) -> void:
+	if player == null or not player.has_method("buang_sampah"):
+		return
+
+	var tex_aktif: Texture2D = null
+	if player.has_method("ambil_tekstur_aktif"):
+		tex_aktif = player.ambil_tekstur_aktif()
+
+	var hasil: int = player.buang_sampah(kategori)
+	if hasil > 0:
+		_cooldown_drop = 0.30
+		_sudah_peringatan_salah = false
+		_animasikan_sampah_masuk(player, tex_aktif)
+		_tampilkan_feedback("+1 Benar!", Color(0.45, 1.0, 0.45))
+		if _visual != null:
+			if _bounce_tween != null and _bounce_tween.is_valid():
+				_bounce_tween.kill()
+			_visual.position = _posisi_visual_normal
+			_visual.scale = _skala_normal
+			_bounce_tween = create_tween()
+			_bounce_tween.tween_property(_visual, "scale", _skala_normal * 1.18, 0.1)
+			_bounce_tween.tween_property(_visual, "scale", _skala_normal, 0.12)
+
+		var map := get_tree().current_scene
+		if map != null and map.has_method("_update_visual_desa"):
+			map._update_visual_desa()
+	elif hasil == -1:
+		if not dari_klik and _sudah_peringatan_salah:
+			return
+		_sudah_peringatan_salah = true
+		_cooldown_drop = 0.45
+		var kategori_aktif: String = ""
+		if player.has_method("ambil_kategori_aktif"):
+			kategori_aktif = str(player.ambil_kategori_aktif())
+		var info: String = "Salah! (%s)" % kategori_aktif.capitalize() if kategori_aktif != "" else "Salah Tong!"
+		_tampilkan_feedback(info, Color(1.0, 0.4, 0.4))
+		if _visual != null:
+			if _bounce_tween != null and _bounce_tween.is_valid():
+				_bounce_tween.kill()
+			_visual.position = _posisi_visual_normal
+			_visual.modulate = Color(1.0, 0.45, 0.45)
+			_bounce_tween = create_tween()
+			_bounce_tween.tween_property(_visual, "position:x", _posisi_visual_normal.x - 8.0, 0.05)
+			_bounce_tween.tween_property(_visual, "position:x", _posisi_visual_normal.x + 8.0, 0.05)
+			_bounce_tween.tween_property(_visual, "position:x", _posisi_visual_normal.x, 0.05)
+			_bounce_tween.tween_property(_visual, "modulate", Color(1.2, 1.2, 1.2) if kursor_di_atas else Color.WHITE, 0.1)
+	else:
+		if dari_klik:
+			_tampilkan_feedback("Kosong!", Color(0.9, 0.9, 0.6))
 
 func _exit_tree() -> void:
 	if kursor_di_atas:

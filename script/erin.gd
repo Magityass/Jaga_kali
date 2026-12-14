@@ -27,8 +27,10 @@ var _last_facing: Vector2 = Vector2.RIGHT
 const HOLD_THRESHOLD: float = 0.16
 
 var _sedang_terjun: bool = false
+var _sedang_menaruh: bool = false
 var _posisi_asal_terjun: Vector2 = Vector2.ZERO
 var _terjun_tween: Tween
+var _taruh_tween: Tween
 var _shader_clip_material: ShaderMaterial
 var _anim_pos_normal: Vector2 = Vector2.ZERO
 var _clip_saat_ini: float = 0.0
@@ -114,7 +116,7 @@ func _setup_anim_defaults() -> void:
 			anim.sprite_frames.set_animation_loop(idle_name, true)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _sedang_terjun:
+	if _sedang_terjun or _sedang_menaruh:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var dir := _get_single_axis_dir_from_event(event)
@@ -127,7 +129,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	_perbarui_status_air(delta)
 
-	if _sedang_terjun:
+	if _sedang_terjun or _sedang_menaruh:
 		velocity = Vector2.ZERO
 		return
 
@@ -259,19 +261,49 @@ func _get_held_dir() -> Vector2:
 		vec.y += 1.0
 	return vec.normalized() if vec != Vector2.ZERO else Vector2.ZERO
 
+const MAX_KANTONG: int = 5
+
 var jumlah_sampah_terkumpul: int = 0
+var total_sampah_disortir: int = 0
+var antrian_sampah: Array[Dictionary] = []
 var inventaris_sampah: Dictionary = {
 	"organik": 0,
 	"anorganik": 0,
 	"residu": 0
 }
 
-func ambil_sampah(kategori: String, posisi_sampah: Vector2 = Vector2.INF) -> void:
+func kantong_penuh() -> bool:
+	return antrian_sampah.size() >= MAX_KANTONG
+
+func ambil_antrian_sampah() -> Array[Dictionary]:
+	return antrian_sampah
+
+func ambil_kategori_aktif() -> String:
+	if antrian_sampah.is_empty():
+		return ""
+	return str(antrian_sampah[0].get("kategori", ""))
+
+func ambil_tekstur_aktif() -> Texture2D:
+	if antrian_sampah.is_empty():
+		return null
+	return antrian_sampah[0].get("tekstur", null) as Texture2D
+
+func sedang_terjun() -> bool:
+	return _sedang_terjun
+
+func ambil_sampah(kategori: String, posisi_sampah: Vector2 = Vector2.INF, tekstur_sampah: Texture2D = null) -> void:
+	if kantong_penuh():
+		print("Kantong penuh (maksimal ", MAX_KANTONG, ")! Sortir dulu ke tong sampah.")
+		return
 	if not inventaris_sampah.has(kategori):
 		inventaris_sampah[kategori] = 0
 	inventaris_sampah[kategori] += 1
-	jumlah_sampah_terkumpul += 1
-	print("Erin mengambil sampah ", kategori, " | Total: ", jumlah_sampah_terkumpul, " | Inventaris: ", inventaris_sampah)
+	antrian_sampah.append({
+		"kategori": kategori,
+		"tekstur": tekstur_sampah
+	})
+	jumlah_sampah_terkumpul = antrian_sampah.size()
+	print("Erin mengambil sampah ", kategori, " | Kantong: ", jumlah_sampah_terkumpul, "/", MAX_KANTONG)
 
 	var target_pos: Vector2 = posisi_sampah if posisi_sampah != Vector2.INF else get_global_mouse_position()
 	var arah := target_pos - global_position
@@ -312,13 +344,60 @@ func ambil_sampah(kategori: String, posisi_sampah: Vector2 = Vector2.INF) -> voi
 		_enter_idle()
 	, CONNECT_ONE_SHOT)
 
+func sedang_menaruh_ke_tong() -> bool:
+	return _sedang_menaruh
+
+func taruh_ke_tong(tong: Node2D) -> void:
+	if tong == null or _sedang_terjun:
+		return
+
+	var target_pos: Vector2 = tong.global_position + Vector2(0.0, 35.0)
+	var arah := target_pos - global_position
+	if anim != null and abs(arah.x) > 4.0:
+		anim.flip_h = arah.x < 0.0
+		_last_facing = Vector2(sign(arah.x), 0.0)
+
+	if arah.length() <= 60.0:
+		if tong.has_method("terima_sampah_dari_player"):
+			tong.terima_sampah_dari_player(self, true)
+		return
+
+	_sedang_menaruh = true
+	velocity = Vector2.ZERO
+	_hold_timer = 0.0
+	_tap_timer = 0.0
+
+	if _taruh_tween != null and _taruh_tween.is_valid():
+		_taruh_tween.kill()
+
+	if anim != null:
+		_play_loop_anim(_resolve_walk_anim(arah))
+
+	var durasi: float = clamp(arah.length() / 700.0, 0.14, 0.35)
+	_taruh_tween = create_tween()
+	_taruh_tween.set_trans(Tween.TRANS_QUAD)
+	_taruh_tween.set_ease(Tween.EASE_OUT)
+	_taruh_tween.tween_property(self, "global_position", target_pos, durasi)
+	_taruh_tween.finished.connect(func() -> void:
+		_sedang_menaruh = false
+		_enter_idle()
+		if is_instance_valid(tong) and tong.has_method("terima_sampah_dari_player"):
+			tong.terima_sampah_dari_player(self, true)
+	, CONNECT_ONE_SHOT)
+
 func buang_sampah(kategori_bin: String) -> int:
-	var jumlah = inventaris_sampah.get(kategori_bin, 0)
-	if jumlah > 0:
-		inventaris_sampah[kategori_bin] = 0
-		jumlah_sampah_terkumpul -= jumlah
-		print("Erin membuang ", jumlah, " sampah kategori ", kategori_bin, " ke tong sampah! Sisa total: ", jumlah_sampah_terkumpul)
-		return jumlah
-	else:
-		print("Tidak ada sampah kategori ", kategori_bin, " di inventaris Erin untuk dibuang.")
+	if antrian_sampah.is_empty():
+		print("Tidak ada sampah di inventaris Erin untuk disortir.")
 		return 0
+
+	var kategori_aktif: String = str(antrian_sampah[0].get("kategori", ""))
+	if kategori_aktif == kategori_bin:
+		antrian_sampah.pop_front()
+		inventaris_sampah[kategori_aktif] = max(0, inventaris_sampah.get(kategori_aktif, 0) - 1)
+		jumlah_sampah_terkumpul = antrian_sampah.size()
+		total_sampah_disortir += 1
+		print("Benar! Erin membuang sampah ", kategori_aktif, " ke tong ", kategori_bin, " | Disortir: ", total_sampah_disortir, " | Sisa di kantong: ", jumlah_sampah_terkumpul)
+		return 1
+	else:
+		print("Salah tong! Sampah aktif adalah ", kategori_aktif, ", bukan ", kategori_bin)
+		return -1

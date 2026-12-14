@@ -22,7 +22,7 @@ radius = 2.0
 [node name="ObjekSungai" type="Area2D" unique_id=937702679]
 script = ExtResource("1_wfvkr")
 daftar_sampah = Array[Texture2D]([ExtResource("2_o8vn3"), ExtResource("3_b8ssy"), ExtResource("4_kfwhb"), ExtResource("5_kqqdf"), ExtResource("6_8iog3"), ExtResource("7_081s3"), ExtResource("8_feial"), ExtResource("9_fxol6"), ExtResource("10_uctu8"), ExtResource("11_dlqec"), ExtResource("12_sisam"), ExtResource("13_sty1"), ExtResource("14_sty2"), ExtResource("15_tmpt")])
-ukuran_target_px = 64.0
+ukuran_target_px = 82.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=729050913]
 

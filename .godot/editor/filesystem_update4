@@ -1,3 +1,8 @@
-res://script/objek_sungai.gd
-res://script/erin.gd
 res://map_desa.tscn
+res://script/objek_sungai.gd
+res://script/tongsampah.gd
+res://tscn/objek_sungai.tscn
+res://script/erin.gd
+res://script/map_desa.gd
+res://script/awan.gd
+res://tscn/erin.tscn
