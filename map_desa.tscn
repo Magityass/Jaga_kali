@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://2l5rn5jsmtoo"]
+
+[ext_resource type="Texture2D" uid="uid://dx3llqrm4qw61" path="res://assets/latar/desa bersihh.jpeg" id="1_n8or5"]
+[ext_resource type="Script" uid="uid://5en5nymtmssh" path="res://script/map_desa.gd" id="1_tqld7"]
+[ext_resource type="PackedScene" uid="uid://ddja4kplfcxlm" path="res://tscn/objek_sungai.tscn" id="2_refti"]
+[ext_resource type="PackedScene" uid="uid://bsva5xjwkeuvy" path="res://tscn/erin.tscn" id="2_yku67"]
+[ext_resource type="PackedScene" uid="uid://dsiqd2jwr3338" path="res://tscn/camar.tscn" id="3_yku67"]
+[ext_resource type="Texture2D" uid="uid://dka2rm102jel4" path="res://assets/env/effect sungai/air.png" id="4_550tr"]
+[ext_resource type="PackedScene" uid="uid://c5rym2ngskvmy" path="res://tscn/awan.tscn" id="4_n8or5"]
+[ext_resource type="PackedScene" uid="uid://dcvksivflnwy4" path="res://tscn/tong_sampah.tscn" id="8_1rvoa"]
+[ext_resource type="Texture2D" uid="uid://bbut2f5cg1563" path="res://assets/env/papan_pembatas.png" id="9_papan"]
+[ext_resource type="Texture2D" uid="uid://sqi8onnbwirj" path="res://assets/latar/bg_kotor_50.png" id="10_k50"]
+[ext_resource type="Texture2D" uid="uid://fsm0fe7etqw2" path="res://assets/latar/bg_kotor_100.png" id="11_k100"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vlimit"]
+size = Vector2(24, 441)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8r446"]
+size = Vector2(144, 826)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_at4ko"]
+size = Vector2(2431, 91)
+
+[node name="map desa" type="Node2D" unique_id=1188337]
+y_sort_enabled = true
+script = ExtResource("1_tqld7")
+scene_sampah = ExtResource("2_refti")
+metadata/_edit_horizontal_guides_ = [591.0]
+
+[node name="JalurAtas" type="Marker2D" parent="." unique_id=1009463656]
+position = Vector2(2050, 376)
+scale = Vector2(1, 0.99999994)
+gizmo_extents = 0.0
+
+[node name="JalurTengah" type="Marker2D" parent="." unique_id=1392730564]
+position = Vector2(2050, 471)
+scale = Vector2(1, 0.99999994)
+
+[node name="JalurBawah" type="Marker2D" parent="." unique_id=349199070]
+position = Vector2(2050, 570)
+scale = Vector2(1, 0.99999994)
+
+[node name="TimerSampah" type="Timer" parent="." unique_id=297731250]
+wait_time = 2.1999999999999997
+autostart = true
+
+[node name="ObjekSungai" parent="." unique_id=1111515182 instance=ExtResource("2_refti")]
+daftar_sampah = Array[Texture2D]([])
+
+[node name="DesaBersih" type="Sprite2D" parent="." unique_id=1951702906]
+z_index = -10
+texture_filter = 2
+position = Vector2(918, 566)
+scale = Vector2(1.4493407, 1.433404)
+texture = ExtResource("1_n8or5")
+
+[node name="DesaKotor50" type="Sprite2D" parent="." unique_id=1951702907]
+modulate = Color(1, 1, 1, 0)
+z_index = -10
+texture_filter = 2
+position = Vector2(918, 566)
+scale = Vector2(1.4493407, 1.433404)
+texture = ExtResource("10_k50")
+
+[node name="DesaKotor100" type="Sprite2D" parent="." unique_id=1951702908]
+modulate = Color(1, 1, 1, 0)
+z_index = -10
+texture_filter = 2
+position = Vector2(918, 566)
+scale = Vector2(1.4493407, 1.433404)
+texture = ExtResource("11_k100")
+
+[node name="PapanPembatas" type="Sprite2D" parent="." unique_id=123456789]
+position = Vector2(99, 235)
+scale = Vector2(0.08768522, 0.08768523)
+texture = ExtResource("9_papan")
+
+[node name="BatasSampah" type="Area2D" parent="." unique_id=987654321]
+position = Vector2(380, 470)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BatasSampah" unique_id=987654322]
+position = Vector2(-318, 52)
+shape = SubResource("RectangleShape2D_vlimit")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1025264160]
+repeat_size = Vector2(1920, 0)
+autoscroll = Vector2(-60, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1688741321]
+modulate = Color(1, 1, 1, 0.50980395)
+position = Vector2(886, 525)
+texture = ExtResource("4_550tr")
+
+[node name="WadahSungai" type="Node2D" parent="." unique_id=1714250085]
+position = Vector2(6.1035156e-05, 6.1035156e-05)
+scale = Vector2(1, 0.99999994)
+
+[node name="erin" parent="." unique_id=834198902 instance=ExtResource("2_yku67")]
+z_index = 10
+position = Vector2(1397, 1081)
+
+[node name="awan 1" parent="." unique_id=284772834 instance=ExtResource("4_n8or5")]
+z_index = 2
+position = Vector2(220, 45)
+scale = Vector2(1.0340532, 1.0340532)
+
+[node name="awan 2" parent="." unique_id=1864146123 instance=ExtResource("4_n8or5")]
+z_index = 2
+position = Vector2(580, 65)
+scale = Vector2(1.0340532, 1.0340532)
+
+[node name="awan 3" parent="." unique_id=468542898 instance=ExtResource("4_n8or5")]
+z_index = 2
+position = Vector2(960, 40)
+scale = Vector2(1.0340532, 1.0340532)
+
+[node name="awan 4" parent="." unique_id=680835650 instance=ExtResource("4_n8or5")]
+z_index = 2
+position = Vector2(1340, 70)
+scale = Vector2(1.0340532, 1.0340532)
+
+[node name="awan 5" parent="." unique_id=80209059 instance=ExtResource("4_n8or5")]
+z_index = 2
+position = Vector2(1700, 35)
+scale = Vector2(1.0340532, 1.0340532)
+
+[node name="camar1_usil" parent="." unique_id=137688868 instance=ExtResource("3_yku67")]
+position = Vector2(-491, 55)
+scale = Vector2(2, 2)
+
+[node name="camar2_lurus" parent="." unique_id=1955909830 instance=ExtResource("3_yku67")]
+position = Vector2(-422, -24)
+scale = Vector2(2, 2)
+
+[node name="camar3_lurus" parent="." unique_id=2141156439 instance=ExtResource("3_yku67")]
+position = Vector2(-327, 65)
+scale = Vector2(2, 2)
+
+[node name="camar4_lurus" parent="." unique_id=249353527 instance=ExtResource("3_yku67")]
+position = Vector2(-218, 20)
+scale = Vector2(2, 2)
+
+[node name="camar5_lurus" parent="." unique_id=787161224 instance=ExtResource("3_yku67")]
+position = Vector2(-314, -18)
+scale = Vector2(2, 2)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2062903105]
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1691306495]
+position = Vector2(2043, 771)
+shape = SubResource("RectangleShape2D_8r446")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1986702775]
+position = Vector2(885, 1145)
+shape = SubResource("RectangleShape2D_at4ko")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1221892955]
+position = Vector2(-243, 753)
+shape = SubResource("RectangleShape2D_8r446")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1679643646]
+anchor_mode = 0
+
+[node name="tongsampah" parent="." unique_id=970251708 instance=ExtResource("8_1rvoa")]
+z_index = 10
+position = Vector2(709, 858)
+
+[node name="tongsampah2" parent="." unique_id=616603317 instance=ExtResource("8_1rvoa")]
+z_index = 10
+position = Vector2(369, 868)
+kategori = "residu"
+
+[node name="tongsampah3" parent="." unique_id=821800988 instance=ExtResource("8_1rvoa")]
+z_index = 10
+position = Vector2(537, 866)
+kategori = "anorganik"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=405797592]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1664663636]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 340.0
+offset_bottom = 160.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Panel" unique_id=1104154718]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="LabelTerlewat" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=1205454728]
+layout_mode = 2
+text = "Sampah Terlewat: 0 / 7"
+horizontal_alignment = 1
+
+[node name="LabelDiambil" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=536553295]
+layout_mode = 2
+text = "Skor: 0"
+horizontal_alignment = 1
+
+[node name="LabelHighScore" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=536553297]
+layout_mode = 2
+text = "High Score: 100"
+horizontal_alignment = 1
+
+[node name="LabelBawaan" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=536553296]
+layout_mode = 2
+text = "Kantong: 0/5"
+horizontal_alignment = 1
+
+[connection signal="timeout" from="TimerSampah" to="." method="_on_timer_sampah_timeout"]

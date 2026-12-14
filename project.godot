@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Jaga Kali"
-run/main_scene="uid://bsva5xjwkeuvy"
+run/main_scene="res://tscn/MainMenu.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

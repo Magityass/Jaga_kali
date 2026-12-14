@@ -6,3 +6,6 @@ res://script/erin.gd
 res://script/map_desa.gd
 res://script/awan.gd
 res://tscn/erin.tscn
+res://script/hasil_game.gd
+res://script/score_manager.gd
+res://script/main_menu.gd
