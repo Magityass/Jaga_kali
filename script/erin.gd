@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const SoundFX = preload("res://script/sound_fx.gd")
+
 enum MoveState { IDLE, TAP_STEP, WALK_HOLD }
 
 @export var speed: float = 220.0
@@ -226,10 +228,6 @@ func _mainkan_anim_ambil_sampah(arah_x: float = 0.0) -> void:
 	_perbarui_uv_frame()
 
 func _coba_ambil_sampah_terdekat() -> void:
-	if kantong_penuh():
-		print("Kantong penuh (maksimal ", MAX_KANTONG, ")! Sortir dulu ke tong sampah.")
-		return
-
 	var sampah_terdekat: Node2D = null
 	var jarak_terdekat: float = jarak_ambil_sampah
 
@@ -423,7 +421,7 @@ var inventaris_sampah: Dictionary = {
 }
 
 func kantong_penuh() -> bool:
-	return antrian_sampah.size() >= MAX_KANTONG
+	return false
 
 func ambil_antrian_sampah() -> Array[Dictionary]:
 	return antrian_sampah
@@ -446,10 +444,6 @@ func ambil_sampah(kategori: String = "", posisi_sampah: Vector2 = Vector2.INF, t
 		_coba_ambil_sampah_terdekat()
 		return
 
-	if kantong_penuh():
-		print("Kantong penuh (maksimal ", MAX_KANTONG, ")! Sortir dulu ke tong sampah.")
-		return
-
 	if posisi_sampah != Vector2.INF:
 		var arah := posisi_sampah - global_position
 		if arah.length() > jarak_ambil_sampah:
@@ -468,7 +462,8 @@ func ambil_sampah(kategori: String = "", posisi_sampah: Vector2 = Vector2.INF, t
 		"tekstur": tekstur_sampah
 	})
 	jumlah_sampah_terkumpul = antrian_sampah.size()
-	print("Erin mengambil sampah ", kat, " | Kantong: ", jumlah_sampah_terkumpul, "/", MAX_KANTONG)
+	SoundFX.play_sfx(get_tree(), "ambil_sampah", -2.0, 0.08)
+	print("Erin mengambil sampah ", kat, " | Dibawa: ", jumlah_sampah_terkumpul)
 
 func sedang_menaruh_ke_tong() -> bool:
 	return false

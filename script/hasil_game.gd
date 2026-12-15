@@ -1,6 +1,7 @@
 extends Control
 
 const ScoreManager = preload("res://script/score_manager.gd")
+const SoundFX = preload("res://script/sound_fx.gd")
 
 @export var adalah_berhasil: bool = true
 
@@ -57,6 +58,8 @@ func _ready() -> void:
 		tombol_reset.pressed.connect(_on_reset_pressed)
 
 	_jalankan_animasi_popup()
+	SoundFX.stop_bgm(get_tree())
+	SoundFX.play_sfx(get_tree(), "menang" if adalah_berhasil else "kalah", -2.0)
 
 func _jalankan_animasi_popup() -> void:
 	var blur_mat: ShaderMaterial = null
@@ -95,10 +98,12 @@ func _jalankan_animasi_popup() -> void:
 		tween.tween_property(panel_hasil, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _on_restart_pressed() -> void:
+	SoundFX.play_sfx(get_tree(), "btn_click", -3.0)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://map_desa.tscn")
 
 func _on_reset_pressed() -> void:
+	SoundFX.play_sfx(get_tree(), "btn_click", -3.0)
 	var hs_baru: int = ScoreManager.reset_high_score()
 	if label_high_score != null:
 		label_high_score.text = "High Score: %d (Direset)" % hs_baru

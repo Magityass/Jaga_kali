@@ -1,5 +1,7 @@
 extends Area2D
 
+const SoundFX = preload("res://script/sound_fx.gd")
+
 @export_enum("organik", "anorganik", "residu") var kategori: String = "organik"
 @export var tinggi_target_px: float = 175.0
 
@@ -80,10 +82,18 @@ func _sesuaikan_ukuran_tong() -> void:
 		return
 
 	var skala_faktor: float = tinggi_target_px / ukuran_asli.y
+	var offset_y: float = 0.0
+	match kategori:
+		"anorganik":
+			skala_faktor *= 1.11
+			offset_y = 14.0
+		"residu":
+			skala_faktor *= 1.08
+			offset_y = 10.0
 	_skala_normal = Vector2(skala_faktor, skala_faktor)
 	_visual.scale = _skala_normal
 
-	var posisi_tengah := Vector2(0.0, -tinggi_target_px * 0.5)
+	var posisi_tengah := Vector2(0.0, -tinggi_target_px * 0.5 + offset_y)
 	_posisi_visual_normal = posisi_tengah
 	_visual.position = posisi_tengah
 
@@ -330,6 +340,7 @@ func terima_sampah_dari_player(player: Node, dari_klik: bool = false) -> void:
 		_sudah_peringatan_salah = false
 		_animasikan_sampah_masuk(player, tex_aktif)
 		_spawn_percikan_berhasil()
+		SoundFX.play_sfx(get_tree(), "sortir_benar", -2.0, 0.06)
 		var combo: int = int(player.combo_sortir) if "combo_sortir" in player else 1
 		var teks_poin: String = "+%d!" % hasil if combo < 2 else "+%d (Combo x%d!)" % [hasil, combo]
 		var warna_poin: Color = Color(0.45, 1.0, 0.45) if combo < 2 else Color(1.0, 0.9, 0.25)
@@ -356,6 +367,7 @@ func terima_sampah_dari_player(player: Node, dari_klik: bool = false) -> void:
 			kategori_aktif = str(player.ambil_kategori_aktif())
 		var info: String = "Salah! (%s)" % kategori_aktif.capitalize() if kategori_aktif != "" else "Salah Tong!"
 		_tampilkan_feedback(info, Color(1.0, 0.4, 0.4))
+		SoundFX.play_sfx(get_tree(), "sortir_salah", -2.0)
 		if _visual != null:
 			if _bounce_tween != null and _bounce_tween.is_valid():
 				_bounce_tween.kill()

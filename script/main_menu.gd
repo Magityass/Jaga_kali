@@ -1,5 +1,7 @@
 extends Control
 
+const SoundFX = preload("res://script/sound_fx.gd")
+
 @export_file("*.tscn") var gameplay_scene: String
 
 const POPUP_OPEN_DURATION := 0.3
@@ -26,6 +28,7 @@ func _ready() -> void:
 	if popup_option:
 		popup_option.visible = false
 	_setup_all_buttons()
+	SoundFX.play_bgm(get_tree(), "menu")
 
 func _setup_all_buttons() -> void:
 	var button_paths := [
@@ -47,12 +50,14 @@ func _setup_button_animation(btn: BaseButton) -> void:
 	btn.mouse_entered.connect(func() -> void:
 		if not btn.button_pressed:
 			_tween_button_scale(btn, BTN_HOVER_SCALE, 0.12, Tween.TRANS_BACK)
+			SoundFX.play_sfx(get_tree(), "btn_hover", -8.0, 0.04)
 	)
 	btn.mouse_exited.connect(func() -> void:
 		_tween_button_scale(btn, Vector2.ONE, 0.12, Tween.TRANS_QUAD)
 	)
 	btn.button_down.connect(func() -> void:
 		_tween_button_scale(btn, BTN_PRESS_SCALE, 0.07, Tween.TRANS_QUAD)
+		SoundFX.play_sfx(get_tree(), "btn_click", -3.0, 0.03)
 	)
 	btn.button_up.connect(func() -> void:
 		var target := BTN_HOVER_SCALE if btn.is_hovered() else Vector2.ONE
@@ -74,6 +79,7 @@ func _tween_button_scale(btn: BaseButton, target_scale: Vector2, duration: float
 func _open_popup(popup: Control, content: Control) -> void:
 	if not popup:
 		return
+	SoundFX.play_sfx(get_tree(), "popup_open", -4.0)
 	_kill_popup_tween(popup)
 	popup.modulate.a = 0.0
 	popup.visible = true
@@ -94,6 +100,7 @@ func _open_popup(popup: Control, content: Control) -> void:
 func _close_popup(popup: Control, content: Control) -> void:
 	if not popup or not popup.visible:
 		return
+	SoundFX.play_sfx(get_tree(), "popup_close", -5.0)
 	_kill_popup_tween(popup)
 
 	var target_content := content if content else popup

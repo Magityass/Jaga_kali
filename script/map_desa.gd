@@ -1,6 +1,7 @@
 extends Node2D
 
 const ScoreManager = preload("res://script/score_manager.gd")
+const SoundFX = preload("res://script/sound_fx.gd")
 
 @export var scene_sampah: PackedScene
 @export var durasi_transisi_latar: float = 0.35
@@ -31,6 +32,9 @@ var _sampah_tercatat: Dictionary = {}
 var _tumpukan_sampah: Array[Node2D] = []
 const MAX_TUMPUKAN_VISUAL: int = 45
 const POIN_PER_SAMPAH: int = 10
+const BATAS_LATAR_50: int = 5
+const BATAS_LATAR_100: int = 15
+const BATAS_GAME_SELESAI: int = 20
 var _bg_tween: Tween
 var _tahap_latar_aktif: int = -1
 var _permainan_selesai: bool = false
@@ -58,7 +62,10 @@ func _ready() -> void:
 	_siapkan_lapisan_latar()
 	_siapkan_preview_kantong()
 	_siapkan_pause_menu()
+	if label_bawaan != null:
+		label_bawaan.visible = false
 	_update_visual_desa(true)
+	SoundFX.play_bgm(get_tree(), "game")
 
 func _process(_delta: float) -> void:
 	_update_ui_labels()
@@ -111,6 +118,7 @@ func catat_sampah_lewat(sampah: Node = null) -> void:
 		_sampah_tercatat[id] = true
 
 	total_sampah_lewat += 1
+	SoundFX.play_sfx(get_tree(), "sampah_lewat", -4.0, 0.05)
 	_update_visual_desa()
 	_cek_akhir_permainan()
 
@@ -139,6 +147,7 @@ func daftarkan_tumpukan_sampah(sampah: Node2D, indeks_jalur: int = 1) -> Diction
 
 func tambah_sampah_lewat() -> void:
 	total_sampah_lewat += 1
+	SoundFX.play_sfx(get_tree(), "sampah_lewat", -4.0, 0.05)
 	_update_visual_desa()
 	_cek_akhir_permainan()
 
@@ -168,10 +177,10 @@ func _update_ui_labels() -> void:
 			kategori_aktif = str(player.ambil_kategori_aktif())
 
 	if label_terlewat != null:
-		label_terlewat.text = "Sampah Terlewat: %d / 7" % total_sampah_lewat
-		if total_sampah_lewat >= 5:
+		label_terlewat.text = "Sampah Terlewat: %d / %d" % [total_sampah_lewat, BATAS_GAME_SELESAI]
+		if total_sampah_lewat >= BATAS_LATAR_100:
 			label_terlewat.add_theme_color_override("font_color", Color(0.75, 0.1, 0.1))
-		elif total_sampah_lewat >= 3:
+		elif total_sampah_lewat >= BATAS_LATAR_50:
 			label_terlewat.add_theme_color_override("font_color", Color(0.76, 0.36, 0.0))
 		else:
 			label_terlewat.add_theme_color_override("font_color", Color(0.24, 0.14, 0.07))
@@ -180,11 +189,6 @@ func _update_ui_labels() -> void:
 		label_diambil.text = "Skor: %d (%d sortir)%s" % [skor_saat_ini, jumlah_sampah_disortir, teks_combo]
 	if label_high_score != null:
 		label_high_score.text = "High Score: %d" % ScoreManager.muat_high_score()
-	if label_bawaan != null:
-		if jumlah_dibawa > 0 and kategori_aktif != "":
-			label_bawaan.text = "Kantong: %d/5 (Sortir: %s)" % [jumlah_dibawa, kategori_aktif.to_upper()]
-		else:
-			label_bawaan.text = "Kantong: 0/5"
 
 	_perbarui_preview_kantong(player)
 
@@ -218,7 +222,7 @@ func _siapkan_preview_kantong() -> void:
 	_label_judul_kantong.offset_top = 38.0
 	_label_judul_kantong.offset_right = -115.0
 	_label_judul_kantong.offset_bottom = 72.0
-	_label_judul_kantong.text = "Kantong Sampah (0/5)"
+	_label_judul_kantong.text = "Sampah Dibawa (0)"
 	_label_judul_kantong.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_label_judul_kantong.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_label_judul_kantong.add_theme_font_override("font", font_hud)
@@ -281,12 +285,8 @@ func _perbarui_preview_kantong(player: Node) -> void:
 
 	var jumlah: int = antrian.size()
 	if _label_judul_kantong != null:
-		if jumlah >= max_kapasitas:
-			_label_judul_kantong.text = "PENUH (%d/%d)! Sortir!" % [jumlah, max_kapasitas]
-			_label_judul_kantong.add_theme_color_override("font_color", Color(0.75, 0.1, 0.1))
-		else:
-			_label_judul_kantong.text = "Kantong Sampah (%d/%d)" % [jumlah, max_kapasitas]
-			_label_judul_kantong.add_theme_color_override("font_color", Color(0.24, 0.14, 0.07))
+		_label_judul_kantong.text = "Sampah Dibawa (%d)" % jumlah
+		_label_judul_kantong.add_theme_color_override("font_color", Color(0.24, 0.14, 0.07))
 
 	for i in range(_slot_ikon.size()):
 		var tex_rect: TextureRect = _slot_ikon[i]
@@ -308,14 +308,14 @@ func tampilkan_peringatan_kantong() -> void:
 	_peringatan_tween.tween_property(_panel_kantong, "modulate", Color.WHITE, 0.35)
 
 func _hitung_tahap_latar() -> int:
-	if total_sampah_lewat >= 5:
+	if total_sampah_lewat >= BATAS_LATAR_100:
 		return 2
-	if total_sampah_lewat >= 3:
+	if total_sampah_lewat >= BATAS_LATAR_50:
 		return 1
 	return 0
 
 func _cek_akhir_permainan() -> void:
-	if _permainan_selesai or total_sampah_lewat < 7:
+	if _permainan_selesai or total_sampah_lewat < BATAS_GAME_SELESAI:
 		return
 	_permainan_selesai = true
 

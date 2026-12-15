@@ -22,6 +22,9 @@ size = Vector2(144, 826)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_at4ko"]
 size = Vector2(2431, 91)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top_wall"]
+size = Vector2(2431, 300)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uistat"]
 texture = ExtResource("12_uistat")
 
@@ -158,6 +161,10 @@ scale = Vector2(2, 2)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2062903105]
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2062903106]
+position = Vector2(885, 104)
+shape = SubResource("RectangleShape2D_top_wall")
+
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1691306495]
 position = Vector2(2043, 771)
 shape = SubResource("RectangleShape2D_8r446")
@@ -235,6 +242,7 @@ text = "High Score: 100"
 horizontal_alignment = 1
 
 [node name="LabelBawaan" type="Label" parent="CanvasLayer/Panel/VBoxContainer" unique_id=536553296]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.14, 0.07, 1)
 theme_override_fonts/font = SubResource("SystemFont_hud")

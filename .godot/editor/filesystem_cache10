@@ -2,9 +2,22 @@
 ::res://::1797294646
 air.gdshader::Shader::6526950604392708508::1797294574::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::695485295223078856::1797294575::1797294646::1::::<><><>0<>0<>7fcbaf2896b0deab14a7d46369ea151d<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-map_desa.tscn::PackedScene::1919659531382060374::1797295181::0::1::::<><><>0<>0<><>::uid://dx3llqrm4qw61::::res://assets/latar/desa bersihh.jpeg<>uid://5en5nymtmssh::::res://script/map_desa.gd<>uid://ddja4kplfcxlm::::res://tscn/objek_sungai.tscn<>uid://bsva5xjwkeuvy::::res://tscn/erin.tscn<>uid://dsiqd2jwr3338::::res://tscn/camar.tscn<>uid://dka2rm102jel4::::res://assets/env/effect sungai/air.png<>uid://c5rym2ngskvmy::::res://tscn/awan.tscn<>uid://dcvksivflnwy4::::res://tscn/tong_sampah.tscn<>uid://bbut2f5cg1563::::res://assets/env/papan_pembatas.png<>uid://sqi8onnbwirj::::res://assets/latar/bg_kotor_50.png<>uid://fsm0fe7etqw2::::res://assets/latar/bg_kotor_100.png<>res://assets/env/HUD/UI_Statistik.png
+map_desa.tscn::PackedScene::1919659531382060374::1797296029::0::1::::<><><>0<>0<><>::uid://dx3llqrm4qw61::::res://assets/latar/desa bersihh.jpeg<>uid://5en5nymtmssh::::res://script/map_desa.gd<>uid://ddja4kplfcxlm::::res://tscn/objek_sungai.tscn<>uid://bsva5xjwkeuvy::::res://tscn/erin.tscn<>uid://dsiqd2jwr3338::::res://tscn/camar.tscn<>uid://dka2rm102jel4::::res://assets/env/effect sungai/air.png<>uid://c5rym2ngskvmy::::res://tscn/awan.tscn<>uid://dcvksivflnwy4::::res://tscn/tong_sampah.tscn<>uid://bbut2f5cg1563::::res://assets/env/papan_pembatas.png<>uid://sqi8onnbwirj::::res://assets/latar/bg_kotor_50.png<>uid://fsm0fe7etqw2::::res://assets/latar/bg_kotor_100.png<>res://assets/env/HUD/UI_Statistik.png
 README.md::TextFile::-1::1797294574::0::1::::<><><>0<>0<><>::
-::res://assets/::1797294575
+::res://assets/::1797296872
+::res://assets/audio/::1797296873
+ambil_sampah.wav::AudioStreamWAV::3453592133450975997::1797296872::1797297048::1::::<><><>0<>0<>da53d899beb9171a25889b0bdac5f865<>res://.godot/imported/ambil_sampah.wav-91091479d7909cf1e334e39b58488d93.sample::
+bgm_game.wav::AudioStreamWAV::2185545754522682618::1797296873::1797297048::1::::<><><>0<>0<>710c200f7e751223c7a5bc319475a38a<>res://.godot/imported/bgm_game.wav-5d0325ee67da8487f9fc20372e964a73.sample::
+bgm_menu.wav::AudioStreamWAV::4354203246133301323::1797296872::1797297048::1::::<><><>0<>0<>6e815fd7fa42a4a09ff6f7655cab5afa<>res://.godot/imported/bgm_menu.wav-9f2d20197574d1d559ebc6bf71843337.sample::
+btn_click.wav::AudioStreamWAV::6650145492117079782::1797296872::1797297048::1::::<><><>0<>0<>d272df2505a5f4660d94e776b089be81<>res://.godot/imported/btn_click.wav-063d8d043e55ecf1659e505327cff1be.sample::
+btn_hover.wav::AudioStreamWAV::2570130504316316426::1797296872::1797297048::1::::<><><>0<>0<>b9696f88dced90414b2dd2c92bb3bc4f<>res://.godot/imported/btn_hover.wav-1981088edac3ee0fc4e24a625275c4ea.sample::
+kalah.wav::AudioStreamWAV::4410877144052178234::1797296872::1797297048::1::::<><><>0<>0<>9010723ebf99fd03c618ffdb77c6b4f0<>res://.godot/imported/kalah.wav-a8493d8295fe063163f0612910440162.sample::
+menang.wav::AudioStreamWAV::3992833309150409373::1797296872::1797297048::1::::<><><>0<>0<>08f94234a182a9ae53ca985c062b33d8<>res://.godot/imported/menang.wav-b11818890c9f2906a565e87e70cfee77.sample::
+popup_close.wav::AudioStreamWAV::1720839247571129756::1797296872::1797297048::1::::<><><>0<>0<>931f475817e3b09ce55e8fab37094e35<>res://.godot/imported/popup_close.wav-eedda20a5d6cbc25588609cfd18d4abc.sample::
+popup_open.wav::AudioStreamWAV::3334881257011909914::1797296872::1797297048::1::::<><><>0<>0<>a5816e70ab4668e3f53912b35fc9afa3<>res://.godot/imported/popup_open.wav-f322967a46a40e6270eb1716ba34649a.sample::
+sampah_lewat.wav::AudioStreamWAV::5825621380177220829::1797296872::1797297048::1::::<><><>0<>0<>a07d55e3835f9777ae76ad277f972a81<>res://.godot/imported/sampah_lewat.wav-40aa9e682419bf6e6209e1c6dbad16c8.sample::
+sortir_benar.wav::AudioStreamWAV::3201105493706564849::1797296872::1797297048::1::::<><><>0<>0<>bddeb490024bc88d8c30d0c0b5d45fea<>res://.godot/imported/sortir_benar.wav-eabb35d8e479e515f0e966bbf0840348.sample::
+sortir_salah.wav::AudioStreamWAV::8423953439604630185::1797296872::1797297048::1::::<><><>0<>0<>6ec9235012ade8ea3d3912e827ffd3fa<>res://.godot/imported/sortir_salah.wav-69f707b35ed0530ec2e7631331a62999.sample::
 ::res://assets/env/::1797294575
 papan_pembatas.png::CompressedTexture2D::2499099230771153698::1797294575::1797294575::1::::<><><>0<>0<>f7a0b5273fc620ed5975ea90cac36d78<>res://.godot/imported/papan_pembatas.png-3404fa4786a1f2be57f958a4d3ca1f63.ctex::
 ::res://assets/env/awan/::1797294574
@@ -67,23 +80,24 @@ desa bersihh.jpeg::CompressedTexture2D::8832096429741018272::1797294575::1797294
 ::res://assets/scene/::1797294575
 scene berhasil.png::CompressedTexture2D::4071655572142339223::1797294575::1797294575::1::::<><><>0<>0<>f76284eb520643fdca05eb1ce8e61f15<>res://.godot/imported/scene berhasil.png-bcb5d39176465e586aff2c45b5a52e23.ctex::
 scene gagal.png::CompressedTexture2D::1553106697437405571::1797294575::1797294575::1::::<><><>0<>0<>d235d0e4686710cceff6de8ee65317f4<>res://.godot/imported/scene gagal.png-6e6b391c1e44abb6a865a18ad21c180b.ctex::
-::res://script/::1797294930
+::res://script/::1797296882
 awan.gd::GDScript::6725371510833570003::1797294575::0::1::::<>Node2D<><>0<>0<><>::
 camar.gd::GDScript::6099277699321406723::1797294575::0::1::::<>CharacterBody2D<><>0<>0<><>::
-erin.gd::GDScript::2565399361035590013::1797294930::0::1::::<>CharacterBody2D<><>0<>0<><>::
-hasil_game.gd::GDScript::208140348830874108::1797294575::0::1::::<>Control<><>0<>0<><>::
-main_menu.gd::GDScript::622850947460259399::1797294758::0::1::::<>Control<><>0<>0<><>::
-map_desa.gd::GDScript::2114766435330287939::1797294575::0::1::::<>Node2D<><>0<>0<><>::
+erin.gd::GDScript::2565399361035590013::1797296914::0::1::::<>CharacterBody2D<><>0<>0<><>::
+hasil_game.gd::GDScript::208140348830874108::1797296914::0::1::::<>Control<><>0<>0<><>::
+main_menu.gd::GDScript::622850947460259399::1797296889::0::1::::<>Control<><>0<>0<><>::
+map_desa.gd::GDScript::2114766435330287939::1797296920::0::1::::<>Node2D<><>0<>0<><>::
 objek_sungai.gd::GDScript::4117434619915567403::1797294575::0::1::::<>Area2D<><>0<>0<><>::
 score_manager.gd::GDScript::2081415911683411824::1797294575::0::1::::<>RefCounted<><>0<>0<><>::
-tongsampah.gd::GDScript::2854521509668174623::1797295499::0::1::::<>Area2D<><>0<>0<><>::
-::res://tscn/::1797295601
+sound_fx.gd::GDScript::5508468395905301877::1797296882::0::1::::<>RefCounted<><>0<>0<><>::
+tongsampah.gd::GDScript::2854521509668174623::1797296914::0::1::::<>Area2D<><>0<>0<><>::
+::res://tscn/::1797296605
 awan.tscn::PackedScene::6915081174209439348::1797294575::0::1::::<><><>0<>0<><>::uid://cf6sitxi6l3yf::::res://assets/env/awan/Lembar Sprite Awan Pastel 4×3.png<>uid://c2225eo8oht3x::::res://script/awan.gd
 camar.tscn::PackedScene::8440154520919466937::1797294575::0::1::::<><><>0<>0<><>::uid://cmes8nofjgiyx::::res://assets/env/camar/Lembar Sprite Burung Camar Terbang.png<>uid://cs5shh0yuyoal::::res://script/camar.gd
-erin.tscn::PackedScene::3693226598783502962::1797295003::0::1::::<><><>0<>0<><>::uid://bcsx0uc2vq7cj::::res://script/erin.gd<>uid://b1ecguvxivxon::::res://tscn/Gemini_Generated_Image_7bcnqa7bcnqa7bcn.png
+erin.tscn::PackedScene::3693226598783502962::1797295776::0::1::::<><><>0<>0<><>::uid://bcsx0uc2vq7cj::::res://script/erin.gd<>uid://c3ju7kie67dw1::::res://tscn/Gemini_Generated_Image (4).png
 Gemini_Generated_Image (4).png::CompressedTexture2D::6757980412114299650::1797295601::1797295602::1::::<><><>0<>0<>f7039c28a464857b85d68632550bc12e<>res://.godot/imported/Gemini_Generated_Image (4).png-fb8c0ce43747ec5d06852c45391009db.ctex::
 MainMenu.tscn::PackedScene::7758538397520950676::1797294575::0::1::::<><><>0<>0<><>::uid://dcxbh8ta68xkw::::res://assets/env/gambar/bg mainmenu.jpeg<>uid://i4yi8knba62f::::res://script/main_menu.gd<>uid://cbnw4sahfmtg3::::res://assets/env/gambar/Logo.png<>uid://bterb7bk7v34k::::res://assets/env/gambar/button mulai.png<>uid://dj1r82yqftcdu::::res://assets/env/gambar/button carabermain.png<>uid://dgr1i5r1txm2w::::res://assets/env/gambar/button Keluar.png<>res://assets/env/HUD/btn_option.png<>res://assets/env/HUD/Panduan Bermain Pilah Sampah Sungai.png<>res://assets/env/HUD/Popup_Settings.png<>res://assets/env/HUD/tombol_popup.png
-map_desa.tscn::PackedScene::7731925382443417133::1797295219::0::1::::<><><>0<>0<><>::uid://dx3llqrm4qw61::::res://assets/latar/desa bersihh.jpeg<>uid://5en5nymtmssh::::res://script/map_desa.gd<>uid://ddja4kplfcxlm::::res://tscn/objek_sungai.tscn<>uid://bsva5xjwkeuvy::::res://tscn/erin.tscn<>uid://dsiqd2jwr3338::::res://tscn/camar.tscn<>uid://dka2rm102jel4::::res://assets/env/effect sungai/air.png<>uid://c5rym2ngskvmy::::res://tscn/awan.tscn<>uid://dcvksivflnwy4::::res://tscn/tong_sampah.tscn<>uid://cbyleg0vncuqo::::res://assets/env/HUD/Sign.png<>uid://sqi8onnbwirj::::res://assets/latar/bg_kotor_50.png<>uid://fsm0fe7etqw2::::res://assets/latar/bg_kotor_100.png<>uid://dkdajdri6a2yv::::res://assets/env/HUD/UI_Statistik.png
+map_desa.tscn::PackedScene::7731925382443417133::1797296605::0::1::::<><><>0<>0<><>::uid://dx3llqrm4qw61::::res://assets/latar/desa bersihh.jpeg<>uid://5en5nymtmssh::::res://script/map_desa.gd<>uid://ddja4kplfcxlm::::res://tscn/objek_sungai.tscn<>uid://bsva5xjwkeuvy::::res://tscn/erin.tscn<>uid://dsiqd2jwr3338::::res://tscn/camar.tscn<>uid://dka2rm102jel4::::res://assets/env/effect sungai/air.png<>uid://c5rym2ngskvmy::::res://tscn/awan.tscn<>uid://dcvksivflnwy4::::res://tscn/tong_sampah.tscn<>uid://cbyleg0vncuqo::::res://assets/env/HUD/Sign.png<>uid://sqi8onnbwirj::::res://assets/latar/bg_kotor_50.png<>uid://fsm0fe7etqw2::::res://assets/latar/bg_kotor_100.png<>uid://dkdajdri6a2yv::::res://assets/env/HUD/UI_Statistik.png
 objek_sungai.tscn::PackedScene::7388460318715324894::1797294575::0::1::::<><><>0<>0<><>::uid://bywrst5tbq3f8::::res://script/objek_sungai.gd<>uid://cv5kqh0ppxjhb::::res://assets/env/sampah/Props_Sampah_Ban_v1.png<>uid://b43c7ylo704jg::::res://assets/env/sampah/Props_Sampah_Botolkaca_v1.png<>uid://c23mw3facik33::::res://assets/env/sampah/Props_Sampah_BotolPlastik_v1.png<>uid://cj327h3nh7i6v::::res://assets/env/sampah/Props_Sampah_BotolPlastik_v2.png<>uid://dlbnfryiwnik::::res://assets/env/sampah/props_sampah_bungkus_snack_v1.png<>uid://hvvlivkblxc7::::res://assets/env/sampah/Props_Sampah_Kaleng_v1.png<>uid://dc53frqeep4jg::::res://assets/env/sampah/Props_Sampah_Kaleng_v1(1).png<>uid://ce4r3hsmuuo0h::::res://assets/env/sampah/Props_Sampah_KresekHitam_v1.png<>uid://b7iku4dwe67io::::res://assets/env/sampah/Props_Sampah_KresekHitam_v2.png<>uid://ctba4e55ivrhi::::res://assets/env/sampah/Props_Sampah_KresekPutih_v1.png<>uid://dap84smyqdmpe::::res://assets/env/sampah/Props_Sampah_SisaMknn_v1.png<>uid://n5n5i72mulb::::res://assets/env/sampah/Props_Sampah_Styrofoam_v1.png<>uid://cv2je4dd6bc4g::::res://assets/env/sampah/Props_Sampah_Styrofoam_v2.png<>uid://bqk2h538m2aee::::res://assets/env/sampah/Props_Sampah_tempatmakan_v1.png
 scene_berhasil.tscn::PackedScene::7831284197699622929::1797294575::0::1::::<><><>0<>0<><>::uid://c73bns16temm::::res://script/hasil_game.gd<>uid://byaltpxqsbt4j::::res://assets/scene/scene berhasil.png<>uid://cmsqn3x1xovbt::::res://assets/env/HUD/border_Scene_berhasil.png<>uid://c5tg4kgl7d3ls::::res://assets/env/HUD/tombol_popup.png
 scene_gagal.tscn::PackedScene::-1::1797294575::0::1::::<><><>0<>0<><>::res://script/hasil_game.gd<>res://assets/scene/scene gagal.png<>res://assets/env/HUD/border_Scene_gagal2.png<>res://assets/env/HUD/tombol_popup.png
