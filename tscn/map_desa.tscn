@@ -8,10 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://dka2rm102jel4" path="res://assets/env/effect sungai/air.png" id="4_550tr"]
 [ext_resource type="PackedScene" uid="uid://c5rym2ngskvmy" path="res://tscn/awan.tscn" id="4_n8or5"]
 [ext_resource type="PackedScene" uid="uid://dcvksivflnwy4" path="res://tscn/tong_sampah.tscn" id="8_1rvoa"]
-[ext_resource type="Texture2D" uid="uid://bbut2f5cg1563" path="res://assets/env/papan_pembatas.png" id="9_papan"]
+[ext_resource type="Texture2D" uid="uid://cbyleg0vncuqo" path="res://assets/env/HUD/Sign.png" id="9_papan"]
 [ext_resource type="Texture2D" uid="uid://sqi8onnbwirj" path="res://assets/latar/bg_kotor_50.png" id="10_k50"]
 [ext_resource type="Texture2D" uid="uid://fsm0fe7etqw2" path="res://assets/latar/bg_kotor_100.png" id="11_k100"]
-[ext_resource type="Texture2D" path="res://assets/env/HUD/UI_Statistik.png" id="12_uistat"]
+[ext_resource type="Texture2D" uid="uid://dkdajdri6a2yv" path="res://assets/env/HUD/UI_Statistik.png" id="12_uistat"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vlimit"]
 size = Vector2(24, 441)
@@ -28,6 +28,7 @@ texture = ExtResource("12_uistat")
 [sub_resource type="SystemFont" id="SystemFont_hud"]
 font_names = PackedStringArray("Segoe UI", "Arial", "Verdana", "Sans-Serif")
 font_weight = 800
+subpixel_positioning = 0
 
 [node name="map desa" type="Node2D" unique_id=1188337]
 y_sort_enabled = true
@@ -80,8 +81,8 @@ texture = ExtResource("11_k100")
 
 [node name="PapanPembatas" type="Sprite2D" parent="." unique_id=123456789]
 z_index = 10
-position = Vector2(80, 850)
-scale = Vector2(0.08768522, 0.08768523)
+position = Vector2(161, 752)
+scale = Vector2(0.55, 0.55)
 texture = ExtResource("9_papan")
 
 [node name="BatasSampah" type="Area2D" parent="." unique_id=987654321]
@@ -191,7 +192,6 @@ kategori = "anorganik"
 
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=1664663636]
 offset_left = 20.0
-offset_top = 0.0
 offset_right = 500.0
 offset_bottom = 270.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_uistat")

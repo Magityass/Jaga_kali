@@ -10,6 +10,8 @@ var kursor_di_atas: bool = false
 var _bounce_tween: Tween
 var _label_feedback: Label = null
 var _feedback_tween: Tween
+var _badge_kategori: PanelContainer = null
+var _label_kategori: Label = null
 
 var _zona_sortir: Area2D = null
 var _lingkaran_isi: Polygon2D = null
@@ -54,6 +56,7 @@ func update_tampilan_tong() -> void:
 
 	_sesuaikan_ukuran_tong()
 	_perbarui_warna_zona(false)
+	_perbarui_label_kategori()
 
 func _ambil_ukuran_tekstur_asli() -> Vector2:
 	if _visual is Sprite2D:
@@ -115,6 +118,54 @@ func _siapkan_label() -> void:
 	_label_feedback.add_theme_constant_override("outline_size", 5)
 	_label_feedback.visible = false
 	add_child(_label_feedback)
+
+	_siapkan_label_kategori()
+
+func _siapkan_label_kategori() -> void:
+	_badge_kategori = PanelContainer.new()
+	_badge_kategori.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_badge_kategori.z_index = 5
+	_badge_kategori.position = Vector2(-70.0, 6.0)
+	_badge_kategori.resized.connect(func() -> void:
+		if _badge_kategori != null:
+			_badge_kategori.position.x = -_badge_kategori.size.x * 0.5
+	)
+
+	var font_bold := SystemFont.new()
+	font_bold.font_names = PackedStringArray(["Segoe UI", "Arial", "Verdana", "Sans-Serif"])
+	font_bold.font_weight = 800
+
+	_label_kategori = Label.new()
+	_label_kategori.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_label_kategori.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_label_kategori.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_label_kategori.add_theme_font_override("font", font_bold)
+	_label_kategori.add_theme_font_size_override("font_size", 18)
+	_label_kategori.add_theme_color_override("font_color", Color.WHITE)
+	_label_kategori.add_theme_color_override("font_outline_color", Color(0.12, 0.08, 0.04, 1.0))
+	_label_kategori.add_theme_constant_override("outline_size", 4)
+
+	_badge_kategori.add_child(_label_kategori)
+	add_child(_badge_kategori)
+
+func _perbarui_label_kategori() -> void:
+	if _badge_kategori == null or _label_kategori == null:
+		return
+
+	_label_kategori.text = kategori.to_upper()
+
+	var warna := _ambil_warna_kategori()
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(warna.r * 0.78, warna.g * 0.78, warna.b * 0.78, 0.95)
+	style.border_color = Color(0.15, 0.1, 0.05, 0.95)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(10)
+	style.content_margin_left = 12.0
+	style.content_margin_right = 12.0
+	style.content_margin_top = 4.0
+	style.content_margin_bottom = 4.0
+	_badge_kategori.add_theme_stylebox_override("panel", style)
+	_badge_kategori.position.x = -_badge_kategori.size.x * 0.5
 
 func _tampilkan_feedback(teks: String, warna: Color) -> void:
 	if _label_feedback == null:

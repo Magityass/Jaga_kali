@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bsva5xjwkeuvy"]
 
 [ext_resource type="Script" uid="uid://bcsx0uc2vq7cj" path="res://script/erin.gd" id="1_mt1fa"]
-[ext_resource type="Texture2D" uid="uid://b1ecguvxivxon" path="res://tscn/Gemini_Generated_Image_7bcnqa7bcnqa7bcn.png" id="2_ix218"]
+[ext_resource type="Texture2D" uid="uid://c3ju7kie67dw1" path="res://tscn/Gemini_Generated_Image (4).png" id="2_ix218"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ix218"]
 atlas = ExtResource("2_ix218")
@@ -541,18 +541,18 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_at4ko"]
-size = Vector2(80, 40)
+size = Vector2(130.5, 46)
 
 [node name="erin" type="CharacterBody2D" unique_id=834198902 groups=["player"]]
 script = ExtResource("1_mt1fa")
 
 [node name="animasi" type="AnimatedSprite2D" parent="." unique_id=340842917]
 texture_filter = 2
-position = Vector2(-3.000061, -149)
+position = Vector2(2.9999542, -145.00002)
 scale = Vector2(1.2073791, 1.2073792)
 sprite_frames = SubResource("SpriteFrames_8nv7d")
-animation = &"ambil sampah"
+animation = &"samping jalan"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=87302163]
-position = Vector2(-6.5, -26)
+position = Vector2(1, -33)
 shape = SubResource("RectangleShape2D_at4ko")
