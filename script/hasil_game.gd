@@ -13,6 +13,7 @@ const SoundFX = preload("res://script/sound_fx.gd")
 @onready var label_high_score: Label = $CenterContainer/Panel/VBoxContainer/LabelHighScore
 @onready var tombol_restart: Button = $CenterContainer/Panel/VBoxContainer/HBoxButtons/TombolRestart
 @onready var tombol_reset: Button = $CenterContainer/Panel/VBoxContainer/HBoxButtons/TombolReset
+@onready var tombol_menu: Button = get_node_or_null("CenterContainer/Panel/VBoxContainer/HBoxButtons/TombolMenu")
 
 const BLUR_SHADER_CODE: String = """
 shader_type canvas_item;
@@ -56,6 +57,8 @@ func _ready() -> void:
 		tombol_restart.pressed.connect(_on_restart_pressed)
 	if tombol_reset != null and not tombol_reset.pressed.is_connected(_on_reset_pressed):
 		tombol_reset.pressed.connect(_on_reset_pressed)
+	if tombol_menu != null and not tombol_menu.pressed.is_connected(_on_menu_pressed):
+		tombol_menu.pressed.connect(_on_menu_pressed)
 
 	_jalankan_animasi_popup()
 	SoundFX.stop_bgm(get_tree())
@@ -101,6 +104,11 @@ func _on_restart_pressed() -> void:
 	SoundFX.play_sfx(get_tree(), "btn_click", -3.0)
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://map_desa.tscn")
+
+func _on_menu_pressed() -> void:
+	SoundFX.play_sfx(get_tree(), "btn_click", -3.0)
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://tscn/MainMenu.tscn")
 
 func _on_reset_pressed() -> void:
 	SoundFX.play_sfx(get_tree(), "btn_click", -3.0)

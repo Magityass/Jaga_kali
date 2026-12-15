@@ -57,32 +57,40 @@ custom_minimum_size = Vector2(1150, 960)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_berhasil")
 
+[node name="GambarHasil" type="TextureRect" parent="CenterContainer/Panel" unique_id=324019937]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 340.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("2_img")
+expand_mode = 1
+stretch_mode = 5
+
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/Panel" unique_id=188215995]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 185.0
-offset_top = 185.0
-offset_right = -185.0
-offset_bottom = -265.0
+offset_left = 175.0
+offset_top = 345.0
+offset_right = -175.0
+offset_bottom = -215.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 12
 alignment = 1
-
-[node name="GambarHasil" type="TextureRect" parent="CenterContainer/Panel/VBoxContainer" unique_id=324019937]
-custom_minimum_size = Vector2(380, 160)
-layout_mode = 2
-texture = ExtResource("2_img")
-expand_mode = 1
-stretch_mode = 5
 
 [node name="LabelJudul" type="Label" parent="CenterContainer/Panel/VBoxContainer" unique_id=508629056]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.11, 0.52, 0.18, 1)
 theme_override_fonts/font = SubResource("SystemFont_berhasil")
-theme_override_font_sizes/font_size = 40
+theme_override_font_sizes/font_size = 64
 text = "BERHASIL!"
 horizontal_alignment = 1
 
@@ -107,17 +115,21 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.24, 0.14, 0.07, 1)
 theme_override_fonts/font = SubResource("SystemFont_berhasil")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 24
 text = "High Score: 100"
 horizontal_alignment = 1
 
+[node name="SpacerTombol" type="Control" parent="CenterContainer/Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
 [node name="HBoxButtons" type="HBoxContainer" parent="CenterContainer/Panel/VBoxContainer" unique_id=1366691480]
 layout_mode = 2
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
 alignment = 1
 
 [node name="TombolRestart" type="Button" parent="CenterContainer/Panel/VBoxContainer/HBoxButtons" unique_id=2099106414]
-custom_minimum_size = Vector2(220, 56)
+custom_minimum_size = Vector2(210, 60)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.95, 0.9, 0.8, 1)
@@ -133,7 +145,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 text = "Restart"
 
 [node name="TombolReset" type="Button" parent="CenterContainer/Panel/VBoxContainer/HBoxButtons" unique_id=1692259812]
-custom_minimum_size = Vector2(270, 56)
+custom_minimum_size = Vector2(260, 60)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(0.95, 0.9, 0.8, 1)
@@ -147,3 +159,19 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
 theme_override_styles/hover = SubResource("StyleBoxTexture_btn_hover")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
 text = "Reset High Score"
+
+[node name="TombolMenu" type="Button" parent="CenterContainer/Panel/VBoxContainer/HBoxButtons"]
+custom_minimum_size = Vector2(220, 60)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_berhasil")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxTexture_btn_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_btn_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_btn_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_btn")
+text = "Menu Utama"
