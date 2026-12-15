@@ -285,8 +285,12 @@ func _perbarui_preview_kantong(player: Node) -> void:
 
 	var jumlah: int = antrian.size()
 	if _label_judul_kantong != null:
-		_label_judul_kantong.text = "Sampah Dibawa (%d)" % jumlah
-		_label_judul_kantong.add_theme_color_override("font_color", Color(0.24, 0.14, 0.07))
+		if jumlah >= max_kapasitas:
+			_label_judul_kantong.text = "PENUH (%d/%d)! Sortir!" % [jumlah, max_kapasitas]
+			_label_judul_kantong.add_theme_color_override("font_color", Color(0.75, 0.1, 0.1))
+		else:
+			_label_judul_kantong.text = "Kantong Sampah (%d/%d)" % [jumlah, max_kapasitas]
+			_label_judul_kantong.add_theme_color_override("font_color", Color(0.24, 0.14, 0.07))
 
 	for i in range(_slot_ikon.size()):
 		var tex_rect: TextureRect = _slot_ikon[i]

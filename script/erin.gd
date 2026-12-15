@@ -421,7 +421,7 @@ var inventaris_sampah: Dictionary = {
 }
 
 func kantong_penuh() -> bool:
-	return false
+	return antrian_sampah.size() >= MAX_KANTONG
 
 func ambil_antrian_sampah() -> Array[Dictionary]:
 	return antrian_sampah
@@ -442,6 +442,9 @@ func sedang_terjun() -> bool:
 func ambil_sampah(kategori: String = "", posisi_sampah: Vector2 = Vector2.INF, tekstur_sampah: Texture2D = null) -> void:
 	if kategori == "" and posisi_sampah == Vector2.INF:
 		_coba_ambil_sampah_terdekat()
+		return
+	if kantong_penuh():
+		print("Kantong penuh (maksimal ", MAX_KANTONG, ")! Sortir dulu ke tong sampah.")
 		return
 
 	if posisi_sampah != Vector2.INF:
