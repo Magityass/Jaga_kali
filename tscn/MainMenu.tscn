@@ -6,30 +6,31 @@
 [ext_resource type="Texture2D" uid="uid://bterb7bk7v34k" path="res://assets/env/gambar/button mulai.png" id="3_4wa2v"]
 [ext_resource type="Texture2D" uid="uid://dj1r82yqftcdu" path="res://assets/env/gambar/button carabermain.png" id="4_nfaoi"]
 [ext_resource type="Texture2D" uid="uid://dgr1i5r1txm2w" path="res://assets/env/gambar/button Keluar.png" id="5_lf5xi"]
-[ext_resource type="Texture2D" path="res://assets/env/HUD/btn_option.png" id="6_btnopt"]
-[ext_resource type="Texture2D" path="res://assets/env/HUD/Panduan Bermain Pilah Sampah Sungai.png" id="7_panduan"]
-[ext_resource type="Texture2D" path="res://assets/env/HUD/Popup_Settings.png" id="8_popupset"]
-[ext_resource type="Texture2D" path="res://assets/env/HUD/tombol_popup.png" id="9_tombolpopup"]
+[ext_resource type="Texture2D" uid="uid://oew5mwmmnkol" path="res://assets/env/HUD/btn_option.png" id="6_btnopt"]
+[ext_resource type="Texture2D" uid="uid://67hr4lr4vqsp" path="res://assets/env/HUD/Panduan Bermain Pilah Sampah Sungai.png" id="7_panduan"]
+[ext_resource type="Texture2D" uid="uid://dlwwtogupgk4h" path="res://assets/env/HUD/Popup_Settings.png" id="8_popupset"]
+[ext_resource type="Texture2D" uid="uid://c5tg4kgl7d3ls" path="res://assets/env/HUD/tombol_popup.png" id="9_tombolpopup"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_popupset"]
 texture = ExtResource("8_popupset")
 
+[sub_resource type="SystemFont" id="SystemFont_menu"]
+font_names = PackedStringArray("Segoe UI", "Arial", "Verdana", "Sans-Serif")
+font_weight = 800
+subpixel_positioning = 0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tombol_normal"]
 texture = ExtResource("9_tombolpopup")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tombol_hover"]
-texture = ExtResource("9_tombolpopup")
-modulate_color = Color(1.08, 1.05, 0.98, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tombol_pressed"]
 texture = ExtResource("9_tombolpopup")
 modulate_color = Color(0.88, 0.84, 0.8, 1)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tombol"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tombol_hover"]
+texture = ExtResource("9_tombolpopup")
+modulate_color = Color(1.08, 1.05, 0.98, 1)
 
-[sub_resource type="SystemFont" id="SystemFont_menu"]
-font_names = PackedStringArray("Segoe UI", "Arial", "Verdana", "Sans-Serif")
-font_weight = 800
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tombol"]
 
 [node name="MainMenu" type="Control" unique_id=170464794]
 layout_mode = 3
@@ -275,7 +276,17 @@ offset_top = 24.0
 offset_right = -24.0
 offset_bottom = 80.0
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.95, 0.9, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.24, 0.14, 0.07, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = SubResource("SystemFont_menu")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_tombol_normal")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tombol_pressed")
+theme_override_styles/hover = SubResource("StyleBoxTexture_tombol_hover")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_tombol")
 text = "TUTUP"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/BtnMulai" to="." method="_on_btn_mulai_pressed"]

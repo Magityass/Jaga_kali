@@ -50,8 +50,8 @@ static func play_sfx(tree: SceneTree, sfx_name: String, volume_db: float = 0.0, 
 	if pitch_jitter > 0.0:
 		player.pitch_scale = randf_range(1.0 - pitch_jitter, 1.0 + pitch_jitter)
 	player.finished.connect(player.queue_free, CONNECT_ONE_SHOT)
-	tree.root.add_child(player)
-	player.play()
+	player.autoplay = true
+	tree.root.add_child.call_deferred(player)
 
 static func play_bgm(tree: SceneTree, track_name: String, volume_db: float = -10.0) -> void:
 	if tree == null or tree.root == null:

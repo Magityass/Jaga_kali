@@ -1,10 +1,11 @@
 extends RefCounted
 
-const DEFAULT_HIGH_SCORE: int = 100
+const DEFAULT_HIGH_SCORE: int = 20
 const SAVE_PATH: String = "user://highscore.cfg"
 
 static var high_score: int = DEFAULT_HIGH_SCORE
 static var last_score: int = 0
+static var mode_lokasi: String = "desa"
 static var _loaded: bool = false
 
 static func muat_high_score() -> int:

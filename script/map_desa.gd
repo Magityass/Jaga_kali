@@ -95,7 +95,7 @@ func _samakan_ukuran_lapisan_latar() -> void:
 
 	var ukuran_acuan: Vector2 = ukuran_target_latar
 	if ukuran_acuan == Vector2.ZERO:
-		var base_tex_size: Vector2 = desa_bersih.texture.get_size()
+		var base_tex_size: Vector2 = TEX_BERSIH.get_size()
 		ukuran_acuan = Vector2(
 			base_tex_size.x * desa_bersih.scale.x,
 			base_tex_size.y * desa_bersih.scale.y

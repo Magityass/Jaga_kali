@@ -3,7 +3,8 @@ extends Area2D
 const SoundFX = preload("res://script/sound_fx.gd")
 
 @export_enum("organik", "anorganik", "residu") var kategori: String = "organik"
-@export var tinggi_target_px: float = 175.0
+@export var ukuran_target_px: Vector2 = Vector2(145.0, 175.0)
+var tinggi_target_px: float = 175.0
 
 var _visual: Node2D = null
 var _skala_normal: Vector2 = Vector2.ONE
@@ -54,7 +55,20 @@ func update_tampilan_tong() -> void:
 			path_tekstur = "res://assets/env/tong sampah/Ikon Tempat Sampah Daur Ulang Merah.png"
 
 	if _visual is Sprite2D and path_tekstur != "":
-		(_visual as Sprite2D).texture = load(path_tekstur)
+		var spr := _visual as Sprite2D
+		var tex := load(path_tekstur) as Texture2D
+		spr.texture = tex
+		if tex != null:
+			var img := tex.get_image()
+			if img != null:
+				var used_rect := img.get_used_rect()
+				if used_rect.size.x > 0 and used_rect.size.y > 0:
+					spr.region_enabled = true
+					spr.region_rect = Rect2(used_rect)
+				else:
+					spr.region_enabled = false
+			else:
+				spr.region_enabled = false
 
 	_sesuaikan_ukuran_tong()
 	_perbarui_warna_zona(false)
@@ -77,23 +91,15 @@ func _sesuaikan_ukuran_tong() -> void:
 	if _visual == null:
 		return
 
+	tinggi_target_px = ukuran_target_px.y
 	var ukuran_asli: Vector2 = _ambil_ukuran_tekstur_asli()
 	if ukuran_asli.x <= 0.0 or ukuran_asli.y <= 0.0:
 		return
 
-	var skala_faktor: float = tinggi_target_px / ukuran_asli.y
-	var offset_y: float = 0.0
-	match kategori:
-		"anorganik":
-			skala_faktor *= 1.11
-			offset_y = 14.0
-		"residu":
-			skala_faktor *= 1.08
-			offset_y = 10.0
-	_skala_normal = Vector2(skala_faktor, skala_faktor)
+	_skala_normal = Vector2(ukuran_target_px.x / ukuran_asli.x, ukuran_target_px.y / ukuran_asli.y)
 	_visual.scale = _skala_normal
 
-	var posisi_tengah := Vector2(0.0, -tinggi_target_px * 0.5 + offset_y)
+	var posisi_tengah := Vector2(0.0, -ukuran_target_px.y * 0.5)
 	_posisi_visual_normal = posisi_tengah
 	_visual.position = posisi_tengah
 
@@ -102,9 +108,9 @@ func _sesuaikan_ukuran_tong() -> void:
 		col.shape = col.shape.duplicate()
 		col.position = posisi_tengah
 		if col.shape is RectangleShape2D:
-			(col.shape as RectangleShape2D).size = ukuran_asli * _skala_normal
+			(col.shape as RectangleShape2D).size = ukuran_target_px
 		elif col.shape is CircleShape2D:
-			(col.shape as CircleShape2D).radius = max(ukuran_asli.x, ukuran_asli.y) * 0.5 * skala_faktor
+			(col.shape as CircleShape2D).radius = maxf(ukuran_target_px.x, ukuran_target_px.y) * 0.5
 
 func _on_mouse_entered() -> void:
 	kursor_di_atas = true

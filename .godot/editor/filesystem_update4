@@ -6,3 +6,5 @@ res://script/tongsampah.gd
 res://script/map_desa.gd
 res://script/hasil_game.gd
 res://script/sound_fx.gd
+res://tscn/MainMenu.tscn
+res://script/score_manager.gd

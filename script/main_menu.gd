@@ -1,6 +1,12 @@
 extends Control
 
 const SoundFX = preload("res://script/sound_fx.gd")
+const ScoreManager = preload("res://script/score_manager.gd")
+
+const TEX_POPUP_PANEL: Texture2D = preload("res://assets/env/HUD/Popup_Settings.png")
+const TEX_TOMBOL_POPUP: Texture2D = preload("res://assets/env/HUD/tombol_popup.png")
+const TEX_PREVIEW_DESA: Texture2D = preload("res://assets/latar/desa bersihh.jpeg")
+const TEX_PREVIEW_KOTA: Texture2D = preload("res://assets/latar/Background_Perkotaan_Bersih.png")
 
 @export_file("*.tscn") var gameplay_scene: String
 
@@ -20,6 +26,8 @@ const BTN_PRESS_SCALE := Vector2(0.92, 0.92)
 var _popup_tweens: Dictionary = {}
 var _button_tweens: Dictionary = {}
 var _is_transitioning: bool = false
+var _popup_lokasi: ColorRect = null
+var _panel_lokasi: Control = null
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -28,7 +36,162 @@ func _ready() -> void:
 	if popup_option:
 		popup_option.visible = false
 	_setup_all_buttons()
+	_siapkan_popup_lokasi()
 	SoundFX.play_bgm(get_tree(), "menu")
+
+func _siapkan_popup_lokasi() -> void:
+	_popup_lokasi = ColorRect.new()
+	_popup_lokasi.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_popup_lokasi.color = Color(0.0, 0.0, 0.0, 0.58)
+	_popup_lokasi.visible = false
+	add_child(_popup_lokasi)
+
+	var font_ui := SystemFont.new()
+	font_ui.font_names = PackedStringArray(["Segoe UI", "Arial", "Verdana", "Sans-Serif"])
+	font_ui.font_weight = 800
+
+	_panel_lokasi = Panel.new()
+	_panel_lokasi.set_anchors_preset(Control.PRESET_CENTER)
+	_panel_lokasi.offset_left = -530.0
+	_panel_lokasi.offset_top = -360.0
+	_panel_lokasi.offset_right = 530.0
+	_panel_lokasi.offset_bottom = 360.0
+	var style_panel := StyleBoxTexture.new()
+	style_panel.texture = TEX_POPUP_PANEL
+	_panel_lokasi.add_theme_stylebox_override("panel", style_panel)
+	_popup_lokasi.add_child(_panel_lokasi)
+
+	var lbl_judul := Label.new()
+	lbl_judul.anchor_right = 1.0
+	lbl_judul.offset_left = 140.0
+	lbl_judul.offset_top = 82.0
+	lbl_judul.offset_right = -140.0
+	lbl_judul.offset_bottom = 148.0
+	lbl_judul.text = "PILIH LOKASI"
+	lbl_judul.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl_judul.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lbl_judul.add_theme_font_override("font", font_ui)
+	lbl_judul.add_theme_font_size_override("font_size", 38)
+	lbl_judul.add_theme_color_override("font_color", Color.WHITE)
+	lbl_judul.add_theme_color_override("font_outline_color", Color(0.24, 0.14, 0.07))
+	lbl_judul.add_theme_constant_override("outline_size", 6)
+	_panel_lokasi.add_child(lbl_judul)
+
+	var vbox_utama := VBoxContainer.new()
+	vbox_utama.set_anchors_preset(Control.PRESET_FULL_RECT)
+	vbox_utama.offset_left = 145.0
+	vbox_utama.offset_top = 195.0
+	vbox_utama.offset_right = -145.0
+	vbox_utama.offset_bottom = -85.0
+	vbox_utama.add_theme_constant_override("separation", 24)
+	vbox_utama.alignment = BoxContainer.ALIGNMENT_CENTER
+	_panel_lokasi.add_child(vbox_utama)
+
+	var hbox_kartu := HBoxContainer.new()
+	hbox_kartu.add_theme_constant_override("separation", 32)
+	hbox_kartu.alignment = BoxContainer.ALIGNMENT_CENTER
+	vbox_utama.add_child(hbox_kartu)
+
+	_tambah_kartu_lokasi(hbox_kartu, "DESA", "Sungai Pedesaan", TEX_PREVIEW_DESA, "desa", font_ui, false)
+	_tambah_kartu_lokasi(hbox_kartu, "KOTA", "To Be Continued", TEX_PREVIEW_KOTA, "kota", font_ui, true)
+
+	var btn_tutup := _buat_tombol_lokasi("TUTUP", Vector2(240, 60), 24, font_ui)
+	btn_tutup.pressed.connect(func() -> void: _close_popup(_popup_lokasi, _panel_lokasi))
+	vbox_utama.add_child(btn_tutup)
+
+func _tambah_kartu_lokasi(parent_box: HBoxContainer, judul: String, subjudul: String, tex: Texture2D, mode_id: String, font_ui: Font, terkunci: bool = false) -> void:
+	var kartu := PanelContainer.new()
+	kartu.custom_minimum_size = Vector2(360, 320)
+	var style_kartu := StyleBoxFlat.new()
+	style_kartu.bg_color = Color(0.75, 0.71, 0.64, 0.95) if terkunci else Color(0.97, 0.91, 0.78, 0.98)
+	style_kartu.border_color = Color(0.28, 0.24, 0.2, 1.0) if terkunci else Color(0.36, 0.22, 0.1, 1.0)
+	style_kartu.set_border_width_all(4)
+	style_kartu.set_corner_radius_all(16)
+	style_kartu.content_margin_left = 16
+	style_kartu.content_margin_right = 16
+	style_kartu.content_margin_top = 16
+	style_kartu.content_margin_bottom = 16
+	kartu.add_theme_stylebox_override("panel", style_kartu)
+	parent_box.add_child(kartu)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 12)
+	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	kartu.add_child(vbox)
+
+	var preview := TextureRect.new()
+	preview.custom_minimum_size = Vector2(324, 180)
+	preview.texture = tex
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	if terkunci:
+		preview.modulate = Color(0.38, 0.38, 0.42, 0.9)
+		var overlay := ColorRect.new()
+		overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
+		overlay.color = Color(0.0, 0.0, 0.0, 0.58)
+		preview.add_child(overlay)
+		var lbl_kunci := Label.new()
+		lbl_kunci.set_anchors_preset(Control.PRESET_FULL_RECT)
+		lbl_kunci.text = "TERKUNCI\nTO BE CONTINUED"
+		lbl_kunci.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl_kunci.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		lbl_kunci.add_theme_font_override("font", font_ui)
+		lbl_kunci.add_theme_font_size_override("font_size", 24)
+		lbl_kunci.add_theme_color_override("font_color", Color(1.0, 0.88, 0.45))
+		lbl_kunci.add_theme_color_override("font_outline_color", Color(0.12, 0.08, 0.04))
+		lbl_kunci.add_theme_constant_override("outline_size", 5)
+		preview.add_child(lbl_kunci)
+	vbox.add_child(preview)
+
+	var lbl := Label.new()
+	lbl.text = subjudul
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.add_theme_font_override("font", font_ui)
+	lbl.add_theme_font_size_override("font_size", 22)
+	lbl.add_theme_color_override("font_color", Color(0.32, 0.28, 0.24) if terkunci else Color(0.24, 0.14, 0.07))
+	vbox.add_child(lbl)
+
+	var teks_tombol := "TERKUNCI" if terkunci else "PILIH " + judul
+	var btn := _buat_tombol_lokasi(teks_tombol, Vector2(260, 56), 22, font_ui, terkunci)
+	if not terkunci:
+		btn.pressed.connect(func() -> void: _mulai_game_dengan_lokasi(mode_id))
+	vbox.add_child(btn)
+
+func _buat_tombol_lokasi(teks: String, ukuran: Vector2, font_size: int, font_ui: Font, terkunci: bool = false) -> Button:
+	var btn := Button.new()
+	btn.text = teks
+	btn.disabled = terkunci
+	btn.custom_minimum_size = ukuran
+	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	btn.add_theme_font_override("font", font_ui)
+	btn.add_theme_font_size_override("font_size", font_size)
+	btn.add_theme_color_override("font_color", Color.WHITE)
+	btn.add_theme_color_override("font_disabled_color", Color(0.85, 0.85, 0.85, 0.85))
+	btn.add_theme_color_override("font_outline_color", Color(0.24, 0.14, 0.07))
+	btn.add_theme_constant_override("outline_size", 4)
+	for st_name in ["normal", "hover", "pressed", "disabled"]:
+		var st := StyleBoxTexture.new()
+		st.texture = TEX_TOMBOL_POPUP
+		if st_name == "disabled":
+			st.modulate_color = Color(0.55, 0.55, 0.55, 0.8)
+		elif st_name == "hover":
+			st.modulate_color = Color(1.08, 1.05, 0.98)
+		elif st_name == "pressed":
+			st.modulate_color = Color(0.88, 0.84, 0.8)
+		btn.add_theme_stylebox_override(st_name, st)
+	btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	if not terkunci:
+		_setup_button_animation(btn)
+	return btn
+
+func _mulai_game_dengan_lokasi(mode_id: String) -> void:
+	if _is_transitioning:
+		return
+	_is_transitioning = true
+	ScoreManager.mode_lokasi = mode_id
+	await get_tree().create_timer(0.12).timeout
+	var target_scene: String = gameplay_scene if gameplay_scene != "" else "res://map_desa.tscn"
+	get_tree().change_scene_to_file(target_scene)
 
 func _setup_all_buttons() -> void:
 	var button_paths := [
@@ -128,10 +291,7 @@ func _kill_popup_tween(popup: Control) -> void:
 func _on_btn_mulai_pressed() -> void:
 	if _is_transitioning:
 		return
-	_is_transitioning = true
-	await get_tree().create_timer(0.12).timeout
-	var target_scene: String = gameplay_scene if gameplay_scene != "" else "res://map_desa.tscn"
-	get_tree().change_scene_to_file(target_scene)
+	_open_popup(_popup_lokasi, _panel_lokasi)
 
 func _on_btn_cara_bermain_pressed() -> void:
 	_open_popup(popup_cara_bermain, popup_cara_bermain_content)
